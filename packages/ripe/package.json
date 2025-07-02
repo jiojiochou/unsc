@@ -1,9 +1,9 @@
 {
-  "name": "@nocc/ripe",
+  "name": "@unsc/ripe",
   "version": "0.0.1",
   "description": "cooked",
   "main": "index.ts",
   "dependencies": {
-    "@nocc/components": "workspace:^"
+    "@unsc/components": "workspace:^"
   }
 }
