@@ -1,5 +1,5 @@
 {
-  "name": "nocc",
+  "name": "unsc",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@9.7.1",
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
-    "play:dev": "pnpm --filter @nocc/playground run dev --open",
+    "play:dev": "pnpm --filter @unsc/playground run dev --open",
     "build": "pnpm run -C internal/build start"
   },
   "devDependencies": {

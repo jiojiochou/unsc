@@ -44,7 +44,7 @@ importers:
 
   packages/components:
     dependencies:
-      '@nocc/hooks':
+      '@unsc/hooks':
         specifier: workspace:^
         version: link:../hooks
       '@vueuse/core':
@@ -59,16 +59,16 @@ importers:
 
   packages/ripe:
     dependencies:
-      '@nocc/components':
+      '@unsc/components':
         specifier: workspace:^
         version: link:../components
 
   playground:
     dependencies:
-      '@nocc/components':
+      '@unsc/components':
         specifier: workspace:^
         version: link:../packages/components
-      '@nocc/hooks':
+      '@unsc/hooks':
         specifier: workspace:^
         version: link:../packages/hooks
       vue:
