@@ -21,8 +21,11 @@ function handleClose(/** val: boolean */) {
       支付
     </button>
     <Dialog
-      v-model:open="isOpen" class="flex items-center justify-center fixed inset-0 transition-all"
+      v-model:open="isOpen"
+      class="flex items-center justify-center fixed inset-0 transition-all"
+      clase-name="ikun-dialog"
       style="color: red"
+      data-ikun="ikun"
       @closed="handleClose"
     >
       <DialogOverlay class="fixed inset-0 bg-black/25" />

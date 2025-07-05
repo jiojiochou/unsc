@@ -25,10 +25,10 @@ export const Dialog = defineComponent({
     as: { type: String, default: 'div' },
     open: { type: Boolean, default: false },
     class: { type: String, default: '' },
-    appendTo: { type: String, default: 'body' },
+    appendTo: { type: String, default: '' },
   },
   emits: ['update:open', 'closed'],
-  setup(props, { attrs, slots, emit }) {
+  setup(props, { slots, emit }) {
     const handleKeydownExit = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.code === 'Escape') {
         emit('update:open', false)
@@ -67,25 +67,49 @@ export const Dialog = defineComponent({
       close: () => emit('update:open', false),
     })
 
-    // render函数 === <template />
-    return () => {
-      return h(Teleport, { to: props.appendTo }, h(
+    const render = () => {
+      return h(
         props.as,
         {
-          ...attrs,
           'id': props.id,
           'class': props.class,
           'hidden': !props.open,
-          'tabindex': '0',
-          'role': 'dialog',
+          'tabindex': '0', // 可通过tab和js控制聚焦, -1只能js聚焦, 正值按照值递增而滞后聚焦
 
-          'aria-modal': '',
+          'style': !props.open
+            ? {
+                position: 'fixed',
+                top: 1,
+                left: 1,
+                width: 1,
+                height: 0,
+                padding: 0,
+                margin: -1,
+                overflow: 'hidden',
+                clip: 'rect(0, 0, 0, 0)',
+                whiteSpace: 'nowrap',
+                borderWidth: '0',
+              }
+            : '',
+
+          'role': 'dialog',
+          // 'aria-modal': props.modal,
           'aria-label': '', // warning | error
           'aria-labelledby': '',
           'aria-describedby': '',
         },
         slots,
-      ))
+      )
+    }
+
+    // render函数 === <template />
+    return () => {
+      if (props.appendTo) {
+        return h(Teleport, { to: props.appendTo }, render())
+      }
+      else {
+        return render()
+      }
     }
   },
 })
@@ -93,10 +117,7 @@ export const Dialog = defineComponent({
 export const DialogOverlay = defineComponent({
   name: 'DialogOverlay',
   props: {
-    as: {
-      type: String,
-      default: 'div',
-    },
+    as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
     const api = useDialogContext('DialogOverlay')
@@ -117,7 +138,7 @@ export const DialogOverlay = defineComponent({
           'aria-hidden': true,
           'onClick': handleClick,
         },
-        slots,
+        () => slots,
       )
     }
   },
