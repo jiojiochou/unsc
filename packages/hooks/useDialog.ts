@@ -1,16 +1,20 @@
 import { ref } from 'vue'
 
 export function useDialog() {
-  // isOpen
-  const isOpen = ref(false)
+  // dialog的开启关闭状态
+  const state = ref(false)
   // loading
   const loading = ref(false)
 
-  const open = () => {}
-  const close = () => {}
+  const open = () => {
+    state.value = true
+  }
+  const close = () => {
+    state.value = false
+  }
 
   return {
-    isOpen,
+    state,
     loading,
     open,
     close,
