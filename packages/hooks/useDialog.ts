@@ -39,17 +39,20 @@ export function useDialog(params: Options | Component | (() => JSX.Element)): Ex
   // const $Dialog = h(() => )
 
   const id = `${useId()}-unsc-useDialog`
-  const app = () => createApp(params)
+  let app: ReturnType<typeof createApp> | null = null
 
   watchEffect(() => {
     if (state.value) {
       const div = document.createElement('div')
       div.id = id
       document.body.append(div)
-      app().mount(`#${id}`)
+      !app && (app = createApp(params))
+
+      app.mount(`#${id}`)
     }
     else {
-      app().unmount()
+      app && app.unmount()
+      app = null
       document.querySelector(`#${id}`)?.remove()
     }
   })
