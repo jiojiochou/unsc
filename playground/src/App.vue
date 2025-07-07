@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Dialog, DialogOverlay, DialogPanel, DialogTitle } from '@unsc/components'
 import { useDialog } from '@unsc/hooks'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 import CloseIcon from './assets/icon/close.svg'
+import helloWorld from './components/hello-world.vue'
 import temp from './components/temp.vue'
 
 const isOpen = ref(false)
@@ -16,6 +17,7 @@ function handleClose(/** val: boolean */) {
 
 <template>
   <div class="w-100vw h-100vh flex flex-col items-center place-content-center bg-gradient-to-r from-sky-400 to-blue-600">
+    <component :is="h(helloWorld)" />
     <button
       class="rounded-md bg-black/20 px-4 py-2 text-sm font-medium text-white
       hover:bg-black/30 focus:outline-none focus-visible:ring-2
