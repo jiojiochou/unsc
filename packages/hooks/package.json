@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "main": "index.ts",
   "dependencies": {
+    "@unsc/components": "workspace:^",
     "dayjs": "^1.11.13"
   }
 }
