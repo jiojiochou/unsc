@@ -4,11 +4,14 @@ import { useDialog } from '@unsc/hooks'
 import { h, ref } from 'vue'
 import CloseIcon from './assets/icon/close.svg'
 import helloWorld from './components/hello-world.vue'
-import temp from './components/temp.vue'
+// import temp from './components/temp.vue'
 
 const isOpen = ref(false)
 
-const { toggle } = useDialog(temp)
+const { toggle } = useDialog({
+  title: '这是一个弹窗',
+  content: '这是类容',
+})
 
 function handleClose(/** val: boolean */) {
   // console.log(val)

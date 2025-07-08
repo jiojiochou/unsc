@@ -21,7 +21,7 @@ function useDialogContext(component: string) {
 export const Dialog = defineComponent({
   name: 'Dialog',
   props: {
-    id: { type: String, default: () => `dialog-id-${useId()}` },
+    id: { type: String, default: () => `${useId()}-unsc-dialog` },
     as: { type: String, default: 'div' },
     open: { type: Boolean, default: false },
     class: { type: String, default: '' },
@@ -38,7 +38,6 @@ export const Dialog = defineComponent({
     // watchEffect在组件没有渲染前运行
     watchPostEffect(() => {
       const dialogElement = document.querySelector(`#${props.id}`) as HTMLElement | null
-
       if (props.open && dialogElement) {
         dialogElement.focus()
         dialogElement.addEventListener('keydown', handleKeydownExit)
