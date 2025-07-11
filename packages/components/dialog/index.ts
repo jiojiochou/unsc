@@ -146,10 +146,7 @@ export const DialogOverlay = defineComponent({
 export const DialogPanel = defineComponent({
   name: 'DialogPanel',
   props: {
-    as: {
-      type: String,
-      default: 'div',
-    },
+    as: { type: String, default: 'div' },
   },
   setup(props, { slots, attrs }) {
     // const api = useDialogContext(DIALOG_CONTEXT, DialogPanel)
@@ -162,14 +159,23 @@ export const DialogPanel = defineComponent({
 export const DialogTitle = defineComponent({
   name: 'DialogTitle',
   props: {
-    as: {
-      type: String,
-      default: 'h2',
-    },
+    as: { type: String, default: 'h2' },
   },
   setup(props, { slots, attrs }) {
     return () => {
       return h(props.as, { ...attrs }, slots)
+    }
+  },
+})
+
+export const DialogContent = defineComponent({
+  name: 'DialogContent',
+  props: {
+    as: { type: String, default: 'div' },
+  },
+  setup(props, { slots }) {
+    return () => {
+      return h(props.as, slots)
     }
   },
 })

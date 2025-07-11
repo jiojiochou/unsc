@@ -6,6 +6,10 @@ import CloseIcon from './assets/icon/close.svg'
 import helloWorld from './components/hello-world.vue'
 // import temp from './components/temp.vue'
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const isOpen = ref(false)
 
 const { toggle } = useDialog({
