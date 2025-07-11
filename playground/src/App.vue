@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import { Dialog, DialogOverlay, DialogPanel, DialogTitle } from '@unsc/components'
-import { useDialog } from '@unsc/hooks'
 import { h, ref } from 'vue'
 import CloseIcon from './assets/icon/close.svg'
 import helloWorld from './components/hello-world.vue'
 // import temp from './components/temp.vue'
 
-const isOpen = ref(false)
-
-const { toggle } = useDialog({
-  title: '这是一个弹窗',
-  content: '这是类容',
+defineOptions({
+  inheritAttrs: false,
 })
+
+const isOpen = ref(false)
 
 function handleClose(/** val: boolean */) {
   // console.log(val)
@@ -28,14 +26,6 @@ function handleClose(/** val: boolean */) {
       @click="isOpen = true"
     >
       支付
-    </button>
-    <button
-      class="rounded-md bg-black/20 px-4 py-2 text-sm font-medium text-white
-      hover:bg-black/30 focus:outline-none focus-visible:ring-2
-      focus-visible:ring-white/75 cursor-pointer"
-      @click="toggle"
-    >
-      ikunClick
     </button>
     <Dialog
       v-model:open="isOpen"
