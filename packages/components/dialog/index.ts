@@ -1,5 +1,5 @@
 import type { InjectionKey } from 'vue'
-import { defineComponent, h, inject, provide, Teleport, useId, watchPostEffect } from 'vue'
+import { defineComponent, h, inject, provide, Teleport, useId, watchEffect, watchPostEffect } from 'vue'
 
 interface DialogContext {
   close: () => void
@@ -26,6 +26,7 @@ export const Dialog = defineComponent({
     open: { type: Boolean, default: false },
     class: { type: String, default: '' },
     appendTo: { type: String, default: '' },
+    lockScroll: { type: Boolean, default: true },
   },
   emits: ['update:open', 'closed'],
   setup(props, { slots, emit }) {
@@ -36,14 +37,23 @@ export const Dialog = defineComponent({
     }
 
     // watchEffect在组件没有渲染前运行
-    watchPostEffect(() => {
+    watchEffect(() => {
       const dialogElement = document.querySelector(`#${props.id}`) as HTMLElement | null
+
       if (props.open && dialogElement) {
+        // 初始聚焦 可使用Tab键聚焦dialog内部元素
         dialogElement.focus()
         dialogElement.addEventListener('keydown', handleKeydownExit)
+
+        // 滚动锁定
+        const { overflow } = document.body.style
+        if (props.lockScroll && overflow !== 'hidden') {
+          props.lockScroll && (document.body.style.overflow = 'hidden')
+        }
       }
-      else if (dialogElement) {
+      else if (props.open === false && dialogElement) {
         dialogElement.removeEventListener('keydown', handleKeydownExit)
+        document.body.style.overflow = ''
       }
     })
 
@@ -159,7 +169,7 @@ export const DialogPanel = defineComponent({
 export const DialogTitle = defineComponent({
   name: 'DialogTitle',
   props: {
-    as: { type: String, default: 'h2' },
+    as: { type: String, default: 'header' },
   },
   setup(props, { slots }) {
     return () => {
