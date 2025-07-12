@@ -17,7 +17,7 @@ function handleClose(/** val: boolean */) {
 </script>
 
 <template>
-  <div class="w-100vw h-200vh flex flex-col items-center place-content-center bg-gradient-to-r from-sky-400 to-blue-600">
+  <div class="w-100vw h-100vh flex flex-col items-center place-content-center bg-gradient-to-r from-sky-400 to-blue-600">
     <!-- <component :is="h(helloWorld)" /> -->
     <button
       class="rounded-md bg-black/20 px-4 py-2 text-sm font-medium text-white

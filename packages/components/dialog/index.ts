@@ -30,6 +30,8 @@ export const Dialog = defineComponent({
   },
   emits: ['update:open', 'closed'],
   setup(props, { slots, emit }) {
+    let firstOpen = 0
+
     const handleKeydownExit = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.code === 'Escape') {
         emit('update:open', false)
@@ -58,7 +60,6 @@ export const Dialog = defineComponent({
     })
 
     // 方法一
-    let firstOpen = 0
     watchPostEffect(() => {
       if (!props.open && firstOpen++ >= 1) {
         firstOpen = 1
