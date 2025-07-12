@@ -137,7 +137,7 @@ export const DialogOverlay = defineComponent({
           'aria-hidden': true,
           'onClick': handleClick,
         },
-        () => slots,
+        slots,
       )
     }
   },
@@ -148,10 +148,10 @@ export const DialogPanel = defineComponent({
   props: {
     as: { type: String, default: 'div' },
   },
-  setup(props, { slots, attrs }) {
+  setup(props, { slots }) {
     // const api = useDialogContext(DIALOG_CONTEXT, DialogPanel)
     return () => {
-      return h(props.as, { ...attrs }, slots)
+      return h(props.as, {}, slots)
     }
   },
 })
@@ -161,9 +161,9 @@ export const DialogTitle = defineComponent({
   props: {
     as: { type: String, default: 'h2' },
   },
-  setup(props, { slots, attrs }) {
+  setup(props, { slots }) {
     return () => {
-      return h(props.as, { ...attrs }, slots)
+      return h(props.as, {}, slots)
     }
   },
 })
@@ -175,7 +175,7 @@ export const DialogContent = defineComponent({
   },
   setup(props, { slots }) {
     return () => {
-      return h(props.as, slots)
+      return h(props.as, {}, slots)
     }
   },
 })
