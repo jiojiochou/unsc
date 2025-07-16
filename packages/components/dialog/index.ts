@@ -1,5 +1,14 @@
 import type { InjectionKey } from 'vue'
-import { defineComponent, h, inject, provide, Teleport, useId, watchEffect, watchPostEffect } from 'vue'
+import {
+  defineComponent,
+  h,
+  inject,
+  provide,
+  Teleport,
+  useId,
+  watchEffect,
+  watchPostEffect,
+} from 'vue'
 
 interface DialogContext {
   close: () => void
@@ -24,7 +33,6 @@ export const Dialog = defineComponent({
     id: { type: String, default: () => `${useId()}-unsc-dialog` },
     as: { type: String, default: 'div' },
     open: { type: Boolean, default: false },
-    class: { type: String, default: '' },
     appendTo: { type: String, default: '' },
     lockScroll: { type: Boolean, default: true },
   },
@@ -54,6 +62,7 @@ export const Dialog = defineComponent({
         }
       }
       else if (props.open === false && dialogElement) {
+        dialogElement.blur()
         dialogElement.removeEventListener('keydown', handleKeydownExit)
         document.body.style.overflow = ''
       }
@@ -82,10 +91,9 @@ export const Dialog = defineComponent({
         props.as,
         {
           'id': props.id,
-          'class': props.class,
           'hidden': !props.open,
           'tabindex': '0', // 可通过tab和js控制聚焦, -1只能js聚焦, 正值按照值递增而滞后聚焦
-
+          'ref': 'dialogRef',
           'style': !props.open
             ? {
                 position: 'fixed',
@@ -103,6 +111,7 @@ export const Dialog = defineComponent({
             : '',
 
           'role': 'dialog',
+          // 'aria-hidden': !props.open,
           // 'aria-modal': props.modal,
           'aria-label': '', // warning | error
           'aria-labelledby': '',
@@ -145,8 +154,7 @@ export const DialogOverlay = defineComponent({
       return h(
         props.as,
         {
-          'aria-hidden': true,
-          'onClick': handleClick,
+          onClick: handleClick,
         },
         slots,
       )
