@@ -1,18 +1,32 @@
-import type { InjectionKey } from 'vue'
+import type { InjectionKey, Ref } from 'vue'
 import {
   defineComponent,
   h,
   inject,
+  nextTick,
+  onUnmounted,
   provide,
+  ref,
   Teleport,
   useId,
-  watchEffect,
-  watchPostEffect,
+  watch,
 } from 'vue'
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
 
 interface ModalContext {
   close: () => void
+  titleId: Ref<string | undefined>
+  descriptionId: Ref<string | undefined>
+  registerTitleId: (id: string) => void
+  registerDescriptionId: (id: string) => void
 }
+
+// ---------------------------------------------------------------------------
+// Context
+// ---------------------------------------------------------------------------
 
 const MODAL_CONTEXT = Symbol('MODAL_CONTEXT') as InjectionKey<ModalContext>
 
@@ -27,122 +41,286 @@ function useModalContext(component: string) {
   return context
 }
 
+// ---------------------------------------------------------------------------
+// Focus-trap helpers
+// ---------------------------------------------------------------------------
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+  'details',
+  'embed',
+  'object',
+  'iframe',
+  'audio[controls]',
+  'video[controls]',
+  '[contenteditable]:not([contenteditable="false"])',
+].join(',')
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter((el) => {
+    const style = window.getComputedStyle(el)
+    return (
+      style.visibility !== 'hidden'
+      && style.display !== 'none'
+    )
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Components
+// ---------------------------------------------------------------------------
+
+/**
+ * Modal (root)
+ *
+ * A headless, accessible dialog/modal container. Provides context for all
+ * sub-components (`ModalOverlay`, `ModalPanel`, `ModalTitle`, …) and manages:
+ * - focus trapping (Tab / Shift+Tab cycle inside the modal)
+ * - focus restoration (returns focus to the trigger element on close)
+ * - Escape-key dismissal
+ * - scroll locking
+ * - ARIA attributes wired to `ModalTitle` and `ModalDescription`
+ */
 export const Modal = defineComponent({
   name: 'Modal',
   props: {
+    /** HTML id for the container element. Auto-generated when omitted. */
     id: { type: String, default: () => `${useId()}-unsc-modal` },
+    /** HTML tag to render. Default: `div`. */
     as: { type: String, default: 'div' },
+    /** Whether the modal is visible. Use with `v-model:open`. */
     open: { type: Boolean, default: false },
+    /** CSS selector for the Teleport target (e.g. `"body"`, `"#app"`). */
     appendTo: { type: String, default: '' },
+    /** Lock body scroll while the modal is open. Default: `true`. */
     lockScroll: { type: Boolean, default: true },
+    /**
+     * CSS selector for the element that should receive initial focus.
+     * When empty (default) the first focusable element inside the modal is used.
+     */
+    initialFocus: { type: String, default: '' },
+    /** Dismiss the modal when the Escape key is pressed. Default: `true`. */
+    closeOnEscape: { type: Boolean, default: true },
   },
-  emits: ['update:open', 'closed'],
+  emits: {
+    'update:open': (_value: boolean) => true,
+    'closed': () => true,
+  },
   setup(props, { slots, emit }) {
+    const modalRef = ref<HTMLElement>()
+    const titleId = ref<string>()
+    const descriptionId = ref<string>()
+    const previouslyFocused = ref<HTMLElement | null>(null)
     let firstOpen = 0
 
-    const handleKeydownExit = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.code === 'Escape') {
-        emit('update:open', false)
+    // -- Provide -------------------------------------------------------
+
+    const close = () => {
+      emit('update:open', false)
+    }
+
+    provide(MODAL_CONTEXT, {
+      close,
+      titleId,
+      descriptionId,
+      registerTitleId: (id: string) => {
+        titleId.value = id
+      },
+      registerDescriptionId: (id: string) => {
+        descriptionId.value = id
+      },
+    })
+
+    // -- Focus trap & Escape handler -----------------------------------
+
+    function handleKeydown(e: KeyboardEvent) {
+      if (!modalRef.value)
+        return
+
+      // Escape
+      if (props.closeOnEscape && e.key === 'Escape') {
+        e.stopPropagation()
+        close()
+        return
+      }
+
+      // Tab / Shift+Tab — trap focus inside the modal
+      if (e.key === 'Tab') {
+        const focusable = getFocusableElements(modalRef.value)
+
+        if (focusable.length === 0) {
+          e.preventDefault()
+          return
+        }
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        const active = document.activeElement
+        const outsideModal = !modalRef.value.contains(active)
+
+        if (e.shiftKey) {
+          if (active === first || outsideModal) {
+            e.preventDefault()
+            last.focus()
+          }
+        }
+        else {
+          if (active === last || outsideModal) {
+            e.preventDefault()
+            first.focus()
+          }
+        }
       }
     }
 
-    // watchEffect在组件没有渲染前运行
-    watchEffect(() => {
-      const modalElement = document.querySelector(`#${props.id}`) as HTMLElement | null
+    // -- Open / close side-effects -------------------------------------
 
-      if (props.open && modalElement) {
-        // 初始聚焦 可使用Tab键聚焦modal内部元素
-        modalElement.focus()
-        modalElement.addEventListener('keydown', handleKeydownExit)
+    watch(
+      () => props.open,
+      (open) => {
+        if (open) {
+          // Remember the currently focused element so we can restore later
+          previouslyFocused.value = document.activeElement as HTMLElement | null
 
-        // 滚动锁定
-        const { overflow } = document.body.style
-        if (props.lockScroll && overflow !== 'hidden') {
-          props.lockScroll && (document.body.style.overflow = 'hidden')
+          // Lock body scroll
+          if (props.lockScroll) {
+            document.body.style.overflow = 'hidden'
+          }
+
+          // Focus management (after the DOM has been updated)
+          nextTick(() => {
+            if (!modalRef.value)
+              return
+
+            // Respect `initialFocus` prop when provided
+            if (props.initialFocus) {
+              const target = modalRef.value.querySelector<HTMLElement>(props.initialFocus)
+              if (target) {
+                target.focus()
+                return
+              }
+            }
+
+            // Otherwise focus the first focusable element (or the modal itself)
+            const focusable = getFocusableElements(modalRef.value)
+            if (focusable.length > 0) {
+              focusable[0].focus()
+            }
+            else {
+              modalRef.value.focus()
+            }
+          })
         }
-      }
-      else if (props.open === false && modalElement) {
-        modalElement.blur()
-        modalElement.removeEventListener('keydown', handleKeydownExit)
+        else {
+          // Restore body scroll
+          if (props.lockScroll) {
+            document.body.style.overflow = ''
+          }
+
+          // Restore focus to the previously focused element
+          if (previouslyFocused.value) {
+            const el = previouslyFocused.value
+            previouslyFocused.value = null
+            // Only restore if the element is still in the DOM and visible
+            if (el.isConnected && el.offsetParent !== null) {
+              el.focus()
+            }
+          }
+        }
+      },
+    )
+
+    // -- `closed` emit (fires once open transitions to false after first open) --
+
+    watch(
+      () => props.open,
+      (open) => {
+        if (open) {
+          firstOpen++
+        }
+        else if (firstOpen >= 1) {
+          emit('closed')
+        }
+      },
+    )
+
+    // -- Cleanup -------------------------------------------------------
+
+    onUnmounted(() => {
+      if (props.lockScroll) {
         document.body.style.overflow = ''
       }
     })
 
-    // 方法一
-    watchPostEffect(() => {
-      if (!props.open && firstOpen++ >= 1) {
-        firstOpen = 1
-        emit('closed')
-      }
-    })
+    // -- Render --------------------------------------------------------
 
-    // 方法二
-    // watch(() => props.open, (val) => {
-    //   if (!val)
-    //     emit('closed')
-    // })
-
-    provide(MODAL_CONTEXT, {
-      close: () => emit('update:open', false),
-    })
-
-    const render = () => {
+    function render() {
       return h(
         props.as,
         {
           'id': props.id,
-          'hidden': !props.open,
-          'tabindex': '0', // 可通过tab和js控制聚焦, -1只能js聚焦, 正值按照值递增而滞后聚焦
-          'ref': 'modalRef',
-          'style': !props.open
-            ? {
-                position: 'fixed',
-                top: 1,
-                left: 1,
-                width: 1,
-                height: 0,
-                padding: 0,
-                margin: -1,
-                overflow: 'hidden',
-                clip: 'rect(0, 0, 0, 0)',
-                whiteSpace: 'nowrap',
-                borderWidth: '0',
-              }
-            : '',
+          'ref': modalRef,
 
-          'role': 'modal',
-          // 'aria-hidden': !props.open,
-          // 'aria-modal': props.modal,
-          'aria-label': '', // warning | error
-          'aria-labelledby': '',
-          'aria-describedby': '',
+          // Visibility
+          'hidden': !props.open || undefined,
+
+          // Data attribute for user-land CSS (Radix-style)
+          'data-state': props.open ? 'open' : 'closed',
+
+          // Focusability — -1 so JS can focus it but Tab won't (focus trap
+          // explicitly cycles through focusable descendants instead).
+          'tabindex': '-1',
+
+          // ARIA
+          'role': 'dialog',
+          'aria-modal': props.open ? 'true' : undefined,
+          'aria-labelledby': titleId.value || undefined,
+          'aria-describedby': descriptionId.value || undefined,
+
+          // Keyboard
+          'onKeydown': handleKeydown,
         },
         slots,
       )
     }
 
-    // render函数 === <template />
     return () => {
       if (props.appendTo) {
         return h(Teleport, { to: props.appendTo }, render())
       }
-      else {
-        return render()
-      }
+      return render()
     }
   },
 })
 
+// ---------------------------------------------------------------------------
+// Sub-components
+// ---------------------------------------------------------------------------
+
+/**
+ * A scrim / backdrop that sits behind the modal panel.
+ *
+ * Clicking the overlay itself (not its children) calls `close` on the parent
+ * `Modal`, so users can dismiss the modal by clicking outside the panel.
+ */
 export const ModalOverlay = defineComponent({
   name: 'ModalOverlay',
   props: {
+    /** HTML tag to render. Default: `div`. */
     as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
     const api = useModalContext('ModalOverlay')
 
     function handleClick(event: MouseEvent) {
-      // 点击事件发生的元素: event.target, 点击事件绑定的元素: event.currentTarget
+      // Only react to clicks on the overlay itself, not its descendants
       if (event.target !== event.currentTarget)
         return
       event.preventDefault()
@@ -154,7 +332,8 @@ export const ModalOverlay = defineComponent({
       return h(
         props.as,
         {
-          onClick: handleClick,
+          'data-unsc-overlay': '',
+          'onClick': handleClick,
         },
         slots,
       )
@@ -162,39 +341,136 @@ export const ModalOverlay = defineComponent({
   },
 })
 
+/**
+ * The visible modal panel that holds title, content, actions, etc.
+ *
+ * Usually placed inside `ModalOverlay` so the overlay absorbs outside clicks.
+ */
 export const ModalPanel = defineComponent({
   name: 'ModalPanel',
   props: {
+    /** HTML tag to render. Default: `div`. */
     as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
-    // const api = useModalContext(MODAL_CONTEXT, ModalPanel)
+    useModalContext('ModalPanel')
     return () => {
-      return h(props.as, {}, slots)
+      return h(
+        props.as,
+        { 'data-unsc-panel': '' },
+        slots,
+      )
     }
   },
 })
 
+/**
+ * The modal title.
+ *
+ * Generates a unique `id` and registers it with the parent `Modal` so it can
+ * be wired to `aria-labelledby`. Use this (or `aria-label` on `Modal`) to give
+ * screen-reader users a descriptive name for the dialog.
+ */
 export const ModalTitle = defineComponent({
   name: 'ModalTitle',
   props: {
-    as: { type: String, default: 'header' },
+    /** HTML tag to render. Default: `h2`. */
+    as: { type: String, default: 'h2' },
   },
   setup(props, { slots }) {
+    const api = useModalContext('ModalTitle')
+    const id = useId()
+
+    api.registerTitleId(id)
+
     return () => {
-      return h(props.as, {}, slots)
+      return h(
+        props.as,
+        { 'id': id, 'data-unsc-title': '' },
+        slots,
+      )
     }
   },
 })
 
+/**
+ * A longer text description of the modal's purpose.
+ *
+ * Generates a unique `id` and registers it with the parent `Modal` so it can
+ * be wired to `aria-describedby`.
+ */
+export const ModalDescription = defineComponent({
+  name: 'ModalDescription',
+  props: {
+    /** HTML tag to render. Default: `p`. */
+    as: { type: String, default: 'p' },
+  },
+  setup(props, { slots }) {
+    const api = useModalContext('ModalDescription')
+    const id = useId()
+
+    api.registerDescriptionId(id)
+
+    return () => {
+      return h(
+        props.as,
+        { 'id': id, 'data-unsc-description': '' },
+        slots,
+      )
+    }
+  },
+})
+
+/**
+ * A generic body container for the modal's scrollable content.
+ */
 export const ModalContent = defineComponent({
   name: 'ModalContent',
   props: {
+    /** HTML tag to render. Default: `div`. */
     as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
+    useModalContext('ModalContent')
     return () => {
-      return h(props.as, {}, slots)
+      return h(
+        props.as,
+        { 'data-unsc-content': '' },
+        slots,
+      )
+    }
+  },
+})
+
+/**
+ * A convenience close button.
+ *
+ * Renders a `<button>` that calls `close()` on the parent `Modal` when
+ * activated. Accepts an `aria-label` prop (defaults to `"Close"`) so you can
+ * localise the label or override it with `aria-labelledby`.
+ */
+export const ModalClose = defineComponent({
+  name: 'ModalClose',
+  props: {
+    /**
+     * Accessible label for the close button.
+     * Default: `"Close"`.
+     */
+    ariaLabel: { type: String, default: 'Close' },
+  },
+  setup(props, { slots }) {
+    const api = useModalContext('ModalClose')
+    return () => {
+      return h(
+        'button',
+        {
+          'type': 'button',
+          'data-unsc-close': '',
+          'aria-label': props.ariaLabel,
+          'onClick': api.close,
+        },
+        slots,
+      )
     }
   },
 })
