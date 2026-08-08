@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, DialogContent, DialogOverlay, DialogPanel, DialogTitle } from '@unsc/components'
+import { Modal, ModalContent, ModalOverlay, ModalPanel, ModalTitle } from '@unsc/components'
 import { ref } from 'vue'
 import CloseIcon from './assets/icon/close.svg'
 // import helloWorld from './components/hello-world.vue'
@@ -27,7 +27,7 @@ function handleClose(/** val: boolean */) {
     >
       支付
     </button>
-    <Dialog
+    <Modal
       v-model:open="isOpen"
       class="flex items-center justify-center fixed inset-0 transition-all"
       clase-name="ikun-dialog"
@@ -35,18 +35,18 @@ function handleClose(/** val: boolean */) {
       data-ikun="ikun"
       @closed="handleClose"
     >
-      <DialogOverlay class="fixed inset-0 bg-black/25" />
-      <DialogPanel
+      <ModalOverlay class="fixed inset-0 bg-black/25" />
+      <ModalPanel
         class="absolute z-10 max-w-md transform overflow-hidden rounded-2xl bg-white p-6 align-middle
         shadow-xl transition-all w-100"
       >
-        <DialogTitle class="text-lg font-medium leading-6 text-gray-900 flex items-center justify-between">
+        <ModalTitle class="text-lg font-medium leading-6 text-gray-900 flex items-center justify-between">
           <span>付款成功</span>
           <img class="w-6 h-6 rounded bg-gray/30 cursor-pointer" :src="CloseIcon" @click="isOpen = false">
-        </DialogTitle>
-        <DialogContent class="mt-2 text-sm text-gray-500">
+        </ModalTitle>
+        <ModalContent class="mt-2 text-sm text-gray-500">
           您的付款已成功提交。我们已经给你发了一封邮件，告诉你订单的所有细节。
-        </DialogContent>
+        </ModalContent>
         <button
           class="mt-4 inline-flex justify-center rounded-md border border-transparent bg-blue-100
           px-4 py-2 text-sm font-medium text-blue-900 hover:bg-blue-200 focus:outline-none
@@ -55,7 +55,7 @@ function handleClose(/** val: boolean */) {
         >
           知道了，谢谢！
         </button>
-      </DialogPanel>
-    </Dialog>
+      </ModalPanel>
+    </Modal>
   </div>
 </template>

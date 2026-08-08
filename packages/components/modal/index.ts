@@ -10,27 +10,27 @@ import {
   watchPostEffect,
 } from 'vue'
 
-interface DialogContext {
+interface ModalContext {
   close: () => void
 }
 
-const DIALOG_CONTEXT = Symbol('DIALOG_CONTEXT') as InjectionKey<DialogContext>
+const MODAL_CONTEXT = Symbol('MODAL_CONTEXT') as InjectionKey<ModalContext>
 
-function useDialogContext(component: string) {
-  const context = inject(DIALOG_CONTEXT, null)
+function useModalContext(component: string) {
+  const context = inject(MODAL_CONTEXT, null)
   if (context === null) {
-    const err = new Error(`<${component} /> is missing a parent <Dialog /> component.`)
+    const err = new Error(`<${component} /> is missing a parent <Modal /> component.`)
     if (Error.captureStackTrace)
-      Error.captureStackTrace(err, useDialogContext)
+      Error.captureStackTrace(err, useModalContext)
     throw err
   }
   return context
 }
 
-export const Dialog = defineComponent({
-  name: 'Dialog',
+export const Modal = defineComponent({
+  name: 'Modal',
   props: {
-    id: { type: String, default: () => `${useId()}-unsc-dialog` },
+    id: { type: String, default: () => `${useId()}-unsc-modal` },
     as: { type: String, default: 'div' },
     open: { type: Boolean, default: false },
     appendTo: { type: String, default: '' },
@@ -48,12 +48,12 @@ export const Dialog = defineComponent({
 
     // watchEffect在组件没有渲染前运行
     watchEffect(() => {
-      const dialogElement = document.querySelector(`#${props.id}`) as HTMLElement | null
+      const modalElement = document.querySelector(`#${props.id}`) as HTMLElement | null
 
-      if (props.open && dialogElement) {
-        // 初始聚焦 可使用Tab键聚焦dialog内部元素
-        dialogElement.focus()
-        dialogElement.addEventListener('keydown', handleKeydownExit)
+      if (props.open && modalElement) {
+        // 初始聚焦 可使用Tab键聚焦modal内部元素
+        modalElement.focus()
+        modalElement.addEventListener('keydown', handleKeydownExit)
 
         // 滚动锁定
         const { overflow } = document.body.style
@@ -61,9 +61,9 @@ export const Dialog = defineComponent({
           props.lockScroll && (document.body.style.overflow = 'hidden')
         }
       }
-      else if (props.open === false && dialogElement) {
-        dialogElement.blur()
-        dialogElement.removeEventListener('keydown', handleKeydownExit)
+      else if (props.open === false && modalElement) {
+        modalElement.blur()
+        modalElement.removeEventListener('keydown', handleKeydownExit)
         document.body.style.overflow = ''
       }
     })
@@ -82,7 +82,7 @@ export const Dialog = defineComponent({
     //     emit('closed')
     // })
 
-    provide(DIALOG_CONTEXT, {
+    provide(MODAL_CONTEXT, {
       close: () => emit('update:open', false),
     })
 
@@ -93,7 +93,7 @@ export const Dialog = defineComponent({
           'id': props.id,
           'hidden': !props.open,
           'tabindex': '0', // 可通过tab和js控制聚焦, -1只能js聚焦, 正值按照值递增而滞后聚焦
-          'ref': 'dialogRef',
+          'ref': 'modalRef',
           'style': !props.open
             ? {
                 position: 'fixed',
@@ -110,7 +110,7 @@ export const Dialog = defineComponent({
               }
             : '',
 
-          'role': 'dialog',
+          'role': 'modal',
           // 'aria-hidden': !props.open,
           // 'aria-modal': props.modal,
           'aria-label': '', // warning | error
@@ -133,13 +133,13 @@ export const Dialog = defineComponent({
   },
 })
 
-export const DialogOverlay = defineComponent({
-  name: 'DialogOverlay',
+export const ModalOverlay = defineComponent({
+  name: 'ModalOverlay',
   props: {
     as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
-    const api = useDialogContext('DialogOverlay')
+    const api = useModalContext('ModalOverlay')
 
     function handleClick(event: MouseEvent) {
       // 点击事件发生的元素: event.target, 点击事件绑定的元素: event.currentTarget
@@ -162,21 +162,21 @@ export const DialogOverlay = defineComponent({
   },
 })
 
-export const DialogPanel = defineComponent({
-  name: 'DialogPanel',
+export const ModalPanel = defineComponent({
+  name: 'ModalPanel',
   props: {
     as: { type: String, default: 'div' },
   },
   setup(props, { slots }) {
-    // const api = useDialogContext(DIALOG_CONTEXT, DialogPanel)
+    // const api = useModalContext(MODAL_CONTEXT, ModalPanel)
     return () => {
       return h(props.as, {}, slots)
     }
   },
 })
 
-export const DialogTitle = defineComponent({
-  name: 'DialogTitle',
+export const ModalTitle = defineComponent({
+  name: 'ModalTitle',
   props: {
     as: { type: String, default: 'header' },
   },
@@ -187,8 +187,8 @@ export const DialogTitle = defineComponent({
   },
 })
 
-export const DialogContent = defineComponent({
-  name: 'DialogContent',
+export const ModalContent = defineComponent({
+  name: 'ModalContent',
   props: {
     as: { type: String, default: 'div' },
   },
