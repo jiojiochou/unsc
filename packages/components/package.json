@@ -1,5 +1,5 @@
 {
-  "name": "@unsc/components",
+  "name": "@unos/components",
   "version": "0.0.1",
   "description": "all components are settled here",
   "main": "index.ts",
@@ -7,7 +7,7 @@
     "typecheck": "vue-tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "@unsc/hooks": "workspace:^",
+    "@unos/hooks": "workspace:^",
     "@vueuse/core": "^13.4.0"
   }
 }

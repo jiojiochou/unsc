@@ -1,10 +1,10 @@
 {
-  "name": "@unsc/hooks",
+  "name": "@unos/hooks",
   "type": "module",
   "version": "0.0.1",
   "main": "index.ts",
   "dependencies": {
-    "@unsc/components": "workspace:^",
+    "@unos/components": "workspace:^",
     "dayjs": "^1.11.13"
   }
 }

@@ -44,7 +44,7 @@ export const Modal = defineComponent({
   inheritAttrs: false,
   props: {
     /** 容器元素的 HTML id，未传入时自动生成。 */
-    id: { type: String, default: () => `${useId()}-unsc-modal` },
+    id: { type: String, default: () => `${useId()}-unos-modal` },
     /** 要渲染的 HTML 标签，默认值为 `div`。 */
     as: { type: String, default: 'div' },
     /** 弹窗是否可见，配合 `v-model:open` 使用。 */
@@ -87,7 +87,7 @@ export const Modal = defineComponent({
     const previouslyFocused = ref<HTMLElement | null>(null)
 
     /** 此实例在全局弹窗栈中的标识。 */
-    const token = Symbol('unsc-modal')
+    const token = Symbol('unos-modal')
 
     let openedAtLeastOnce = false
     let active = false

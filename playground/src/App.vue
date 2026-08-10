@@ -7,7 +7,7 @@ import {
   ModalOverlay,
   ModalPanel,
   ModalTitle,
-} from '@unsc/components'
+} from '@unos/components'
 import { ref } from 'vue'
 import CloseIcon from './assets/icon/close.svg'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@unsc/playground",
+  "name": "@unos/playground",
   "type": "module",
   "private": true,
   "scripts": {
@@ -8,8 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@unsc/components": "workspace:^",
-    "@unsc/hooks": "workspace:^",
+    "@unos/components": "workspace:^",
+    "@unos/hooks": "workspace:^",
     "vue": "^3.5.12"
   },
   "devDependencies": {

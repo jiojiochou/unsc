@@ -12,7 +12,7 @@ import {
   ModalOverlay,
   ModalPanel,
   ModalTitle,
-} from '@unsc/components'
+} from '@unos/components'
 import { ref } from 'vue'
 
 const isOpen = ref(false)
@@ -126,7 +126,7 @@ const isOpen = ref(false)
 
 ### 定位标记属性
 
-每个部件还会渲染一个标记属性（`data-unsc-overlay`、`data-unsc-panel`、`data-unsc-title`、`data-unsc-description`、`data-unsc-content`、`data-unsc-close`），可以用来写全局默认样式或在测试里定位。
+每个部件还会渲染一个标记属性（`data-unos-overlay`、`data-unos-panel`、`data-unos-title`、`data-unos-description`、`data-unos-content`、`data-unos-close`），可以用来写全局默认样式或在测试里定位。
 
 ### 插槽参数
 
