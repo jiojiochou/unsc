@@ -15,20 +15,20 @@
     "build": "pnpm run -C internal/build start"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^4.13.1",
-    "@commitlint/cli": "^19.5.0",
-    "@commitlint/config-conventional": "^19.5.0",
-    "@vue/test-utils": "^2.4.6",
-    "eslint": "^9.27.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-plugin-prettier": "^5.4.0",
+    "@antfu/eslint-config": "^4.19.0",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
     "jsdom": "^25.0.1",
-    "lint-staged": "^15.2.10",
-    "simple-git-hooks": "^2.11.1",
-    "typescript": "^5.5.4",
-    "vitest": "^2.0.5",
-    "vue": "^3.5.12",
-    "vue-tsc": "^2.0.28"
+    "lint-staged": "^15.5.2",
+    "simple-git-hooks": "^2.13.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9",
+    "vue": "^3.5.41",
+    "vue-tsc": "^2.2.12"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
