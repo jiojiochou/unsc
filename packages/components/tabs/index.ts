@@ -1,9 +1,13 @@
-import { defineComponent, h } from 'vue'
-
-export const Tab = defineComponent({
-  setup() {
-    return () => {
-      return h('div', 'hello word!!!')
-    }
-  },
-})
+export type {
+  TabsActivationMode,
+  TabsContext,
+  TabsOrientation,
+  TabValue,
+} from './src/context'
+export {
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+} from './src/parts'
+export { Tabs } from './src/tabs'
