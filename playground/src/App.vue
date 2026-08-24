@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unos/components'
 import ModalDemo from './demos/modal-demo.vue'
+import SelectDemo from './demos/select-demo.vue'
 import TabsDemo from './demos/tabs-demo.vue'
 </script>
 
@@ -17,6 +18,9 @@ import TabsDemo from './demos/tabs-demo.vue'
       <Tab value="modal" class="nav__tab">
         Modal
       </Tab>
+      <Tab value="select" class="nav__tab">
+        Select
+      </Tab>
     </TabList>
 
     <TabPanels class="w-full flex justify-center px-4">
@@ -25,6 +29,9 @@ import TabsDemo from './demos/tabs-demo.vue'
       </TabPanel>
       <TabPanel value="modal" class="w-full flex justify-center">
         <ModalDemo />
+      </TabPanel>
+      <TabPanel value="select" class="w-full flex justify-center">
+        <SelectDemo />
       </TabPanel>
     </TabPanels>
   </Tabs>
