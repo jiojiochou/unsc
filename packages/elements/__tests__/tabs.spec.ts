@@ -1,0 +1,156 @@
+import type { UnosTab, UnosTabs } from '../index'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { defineUnosElements } from '../index'
+
+beforeAll(() => defineUnosElements())
+afterEach(() => {
+  document.body.innerHTML = ''
+})
+
+const flush = () => new Promise(resolve => setTimeout(resolve))
+
+function mount(attrs = '', extra = '') {
+  document.body.innerHTML = `
+    <unos-tabs ${attrs}>
+      <unos-tab-list aria-label="设置">
+        <unos-tab value="a">A</unos-tab>
+        <unos-tab value="b">B</unos-tab>
+        <unos-tab value="c" ${extra}>C</unos-tab>
+      </unos-tab-list>
+      <unos-tab-panels>
+        <unos-tab-panel value="a">panel a</unos-tab-panel>
+        <unos-tab-panel value="b">panel b</unos-tab-panel>
+        <unos-tab-panel value="c">panel c</unos-tab-panel>
+      </unos-tab-panels>
+    </unos-tabs>`
+  const root = document.querySelector('unos-tabs') as UnosTabs
+  const tabs = Array.from(document.querySelectorAll('unos-tab')) as UnosTab[]
+  const panels = Array.from(document.querySelectorAll('unos-tab-panel')) as HTMLElement[]
+  return { root, tabs, panels }
+}
+
+function key(el: Element, k: string) {
+  el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))
+}
+
+describe('unos-tabs', () => {
+  it('默认选中第一个标签，并连接 ARIA', () => {
+    const { root, tabs, panels } = mount()
+    expect(root.value).toBe('a')
+    expect(tabs[0].getAttribute('role')).toBe('tab')
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true')
+    expect(tabs[0].getAttribute('tabindex')).toBe('0')
+    expect(tabs[1].getAttribute('tabindex')).toBe('-1')
+    expect(tabs[0].getAttribute('aria-controls')).toBe(panels[0].id)
+    expect(panels[0].getAttribute('aria-labelledby')).toBe(tabs[0].id)
+    expect(panels[0].hasAttribute('hidden')).toBe(false)
+    expect(panels[1].hasAttribute('hidden')).toBe(true)
+    expect(document.querySelector('unos-tab-list')!.getAttribute('role')).toBe('tablist')
+  })
+
+  it('value 属性决定初始选中项', () => {
+    const { tabs } = mount('value="b"')
+    expect(tabs[1].dataset.state).toBe('active')
+  })
+
+  it('点击切换并派发 change', () => {
+    const { root, tabs, panels } = mount()
+    const onChange = vi.fn()
+    root.addEventListener('change', onChange)
+    tabs[2].click()
+    expect(root.value).toBe('c')
+    expect(root.getAttribute('value')).toBe('c')
+    expect(panels[2].dataset.state).toBe('active')
+    expect(onChange).toHaveBeenCalledOnce()
+    expect(onChange.mock.calls[0][0].detail).toEqual({ value: 'c' })
+  })
+
+  it('方向键移动焦点并自动激活，两端绕回', () => {
+    const { root, tabs } = mount()
+    tabs[0].focus()
+    key(tabs[0], 'ArrowRight')
+    expect(document.activeElement).toBe(tabs[1])
+    expect(root.value).toBe('b')
+    key(tabs[1], 'End')
+    expect(root.value).toBe('c')
+    key(tabs[2], 'ArrowRight')
+    expect(root.value).toBe('a')
+    key(tabs[0], 'ArrowLeft')
+    expect(root.value).toBe('c')
+  })
+
+  it('manual 模式下方向键只移动焦点，Enter 才切换', () => {
+    const { root, tabs } = mount('activation-mode="manual"')
+    tabs[0].focus()
+    key(tabs[0], 'ArrowRight')
+    expect(document.activeElement).toBe(tabs[1])
+    expect(root.value).toBe('a')
+    key(tabs[1], 'Enter')
+    expect(root.value).toBe('b')
+  })
+
+  it('纵向时使用上下方向键', () => {
+    const { root, tabs } = mount('orientation="vertical"')
+    expect(document.querySelector('unos-tab-list')!.getAttribute('aria-orientation')).toBe('vertical')
+    key(tabs[0], 'ArrowRight')
+    expect(root.value).toBe('a')
+    key(tabs[0], 'ArrowDown')
+    expect(root.value).toBe('b')
+  })
+
+  it('跳过禁用标签，点击禁用标签无效', () => {
+    const { root, tabs } = mount('value="b"', 'disabled')
+    expect(tabs[2].getAttribute('aria-disabled')).toBe('true')
+    key(tabs[1], 'ArrowRight')
+    expect(root.value).toBe('a')
+    tabs[2].click()
+    expect(root.value).toBe('a')
+  })
+
+  it('loop="false" 时停在两端', () => {
+    const { root, tabs } = mount('loop="false"')
+    key(tabs[0], 'ArrowLeft')
+    expect(root.value).toBe('a')
+  })
+
+  it('选中的标签被禁用或移除后回退到第一个可用标签', async () => {
+    const { root, tabs } = mount('value="b"')
+    tabs[1].disabled = true
+    await flush()
+    expect(root.value).toBe('a')
+
+    tabs[2].click()
+    tabs[2].remove()
+    await flush()
+    expect(root.value).toBe('a')
+    expect(tabs[0].getAttribute('tabindex')).toBe('0')
+  })
+
+  it('动态插入的标签按文档顺序参与导航', async () => {
+    const { root, tabs } = mount()
+    const inserted = document.createElement('unos-tab')
+    inserted.setAttribute('value', 'x')
+    tabs[0].after(inserted)
+    await flush()
+    key(tabs[0], 'ArrowRight')
+    expect(root.value).toBe('x')
+  })
+
+  it('嵌套的 tabs 互不干扰', () => {
+    document.body.innerHTML = `
+      <unos-tabs id="outer">
+        <unos-tab-list><unos-tab value="o1">o1</unos-tab><unos-tab value="o2">o2</unos-tab></unos-tab-list>
+        <unos-tab-panel value="o1">
+          <unos-tabs id="inner">
+            <unos-tab-list><unos-tab value="i1">i1</unos-tab><unos-tab value="i2">i2</unos-tab></unos-tab-list>
+          </unos-tabs>
+        </unos-tab-panel>
+      </unos-tabs>`
+    const outer = document.querySelector('#outer') as UnosTabs
+    const inner = document.querySelector('#inner') as UnosTabs
+    expect(outer.tabs).toHaveLength(2)
+    ;(inner.tabs[1] as UnosTab).click()
+    expect(inner.value).toBe('i2')
+    expect(outer.value).toBe('o1')
+  })
+})

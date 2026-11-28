@@ -1,0 +1,9 @@
+{
+  "name": "@unos/elements",
+  "version": "0.0.1",
+  "description": "headless web components (custom elements), framework free",
+  "sideEffects": [
+    "./define.ts"
+  ],
+  "main": "index.ts"
+}
