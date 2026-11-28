@@ -114,11 +114,11 @@ describe('modal — mounting', () => {
 
 describe('modal — styling hooks', () => {
   const PARTS = [
-    '[data-unos-overlay]',
-    '[data-unos-panel]',
-    '[data-unos-title]',
-    '[data-unos-description]',
-    '[data-unos-content]',
+    '[data-unsc-overlay]',
+    '[data-unsc-panel]',
+    '[data-unsc-title]',
+    '[data-unsc-description]',
+    '[data-unsc-content]',
   ]
 
   it('exposes data-state on the root and on every part', async () => {
@@ -176,7 +176,7 @@ describe('modal — styling hooks', () => {
     await setOpen(open, true)
     expect(seen).toContain(false)
     expect(seen).toContain(true)
-    expect(query('[data-unos-panel]').textContent).toBe('true')
+    expect(query('[data-unsc-panel]').textContent).toBe('true')
   })
 })
 
@@ -185,8 +185,8 @@ describe('modal — aria wiring', () => {
     const { open } = mountModal()
     await setOpen(open, true)
 
-    const title = query('[data-unos-title]')
-    const description = query('[data-unos-description]')
+    const title = query('[data-unsc-title]')
+    const description = query('[data-unsc-description]')
 
     expect(title.id).toBeTruthy()
     expect(dialog()!.getAttribute('aria-labelledby')).toBe(title.id)
@@ -315,7 +315,7 @@ describe('modal — dismissal', () => {
     const { open } = mountModal()
     await setOpen(open, true)
 
-    query('[data-unos-overlay]').click()
+    query('[data-unsc-overlay]').click()
     await flushPromises()
 
     expect(open.value).toBe(false)
@@ -339,7 +339,7 @@ describe('modal — dismissal', () => {
     const { open } = mountModal({ closeOnOverlayClick: false })
     await setOpen(open, true)
 
-    query('[data-unos-overlay]').click()
+    query('[data-unsc-overlay]').click()
     await flushPromises()
 
     expect(open.value).toBe(true)
@@ -351,7 +351,7 @@ describe('modal — dismissal', () => {
     ])
     await setOpen(open, true)
 
-    const button = query('[data-unos-close]')
+    const button = query('[data-unsc-close]')
     expect(button.tagName).toBe('BUTTON')
     expect(button.getAttribute('type')).toBe('button')
 
@@ -367,7 +367,7 @@ describe('modal — dismissal', () => {
     ])
     await setOpen(open, true)
 
-    const el = query('[data-unos-close]')
+    const el = query('[data-unsc-close]')
     expect(el.tagName).toBe('SPAN')
     expect(el.getAttribute('role')).toBe('button')
     expect(el.getAttribute('tabindex')).toBe('0')

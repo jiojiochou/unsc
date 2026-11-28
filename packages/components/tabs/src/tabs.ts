@@ -168,7 +168,7 @@ export const Tabs = defineComponent({
       props.as,
       mergeProps(
         {
-          'data-unos-tabs': '',
+          'data-unsc-tabs': '',
           'data-orientation': props.orientation,
         },
         // 最后合并用户属性：普通属性以用户值为准，`mergeProps` 会将用户事件处理器

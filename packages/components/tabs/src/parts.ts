@@ -22,7 +22,7 @@ export const TabList = defineComponent({
       props.as,
       mergeProps(
         {
-          'data-unos-tab-list': '',
+          'data-unsc-tab-list': '',
           'data-orientation': api.orientation.value,
           'role': 'tablist',
           'aria-orientation': api.orientation.value,
@@ -170,7 +170,7 @@ export const Tab = defineComponent({
             'ref': el,
 
             // 样式钩子：用户 CSS 中的 `[data-state="active"] { … }`。
-            'data-unos-tab': '',
+            'data-unsc-tab': '',
             'data-state': isSelected.value ? 'active' : 'inactive',
             'data-disabled': props.disabled ? '' : undefined,
             'data-orientation': api.orientation.value,
@@ -223,7 +223,7 @@ export const TabPanels = defineComponent({
       props.as,
       mergeProps(
         {
-          'data-unos-tab-panels': '',
+          'data-unsc-tab-panels': '',
           'data-orientation': api.orientation.value,
         },
         attrs,
@@ -271,7 +271,7 @@ export const TabPanel = defineComponent({
           {
             'id': id,
 
-            'data-unos-tab-panel': '',
+            'data-unsc-tab-panel': '',
             'data-state': isSelected.value ? 'active' : 'inactive',
             'data-orientation': api.orientation.value,
 

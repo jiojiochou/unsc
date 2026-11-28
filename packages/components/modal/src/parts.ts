@@ -43,7 +43,7 @@ export const ModalOverlay = defineComponent({
     return () => h(
       props.as,
       mergeProps(
-        { ...stateAttrs('data-unos-overlay', api.open.value), onClick: handleClick },
+        { ...stateAttrs('data-unsc-overlay', api.open.value), onClick: handleClick },
         attrs,
       ),
       slots.default?.({ open: api.open.value }),
@@ -68,7 +68,7 @@ export const ModalPanel = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps(stateAttrs('data-unos-panel', api.open.value), attrs),
+      mergeProps(stateAttrs('data-unsc-panel', api.open.value), attrs),
       slots.default?.({ open: api.open.value }),
     )
   },
@@ -97,7 +97,7 @@ export const ModalTitle = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps({ id, ...stateAttrs('data-unos-title', api.open.value) }, attrs),
+      mergeProps({ id, ...stateAttrs('data-unsc-title', api.open.value) }, attrs),
       slots.default?.({ open: api.open.value }),
     )
   },
@@ -124,7 +124,7 @@ export const ModalDescription = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps({ id, ...stateAttrs('data-unos-description', api.open.value) }, attrs),
+      mergeProps({ id, ...stateAttrs('data-unsc-description', api.open.value) }, attrs),
       slots.default?.({ open: api.open.value }),
     )
   },
@@ -145,7 +145,7 @@ export const ModalContent = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps(stateAttrs('data-unos-content', api.open.value), attrs),
+      mergeProps(stateAttrs('data-unsc-content', api.open.value), attrs),
       slots.default?.({ open: api.open.value }),
     )
   },
@@ -187,7 +187,7 @@ export const ModalClose = defineComponent({
         props.as,
         mergeProps(
           {
-            ...stateAttrs('data-unos-close', api.open.value),
+            ...stateAttrs('data-unsc-close', api.open.value),
             onClick: api.close,
             ...(isNativeButton
               ? { type: 'button' }

@@ -1,6 +1,6 @@
-import { ensureId, isDisabled, isRendered, labelOf, nextIndex, ownParts, readBool, setAttr, UnosPart, upgradeProperty, valueOf } from './shared'
+import { ensureId, isDisabled, isRendered, labelOf, nextIndex, ownParts, readBool, setAttr, UnscPart, upgradeProperty, valueOf } from './shared'
 
-const ROOT = 'unos-select'
+const ROOT = 'unsc-select'
 
 export type SelectValue = string | string[] | null
 
@@ -12,7 +12,7 @@ export interface SelectOpenChangeDetail {
   open: boolean
 }
 
-/** 自定义回显：返回值会写进 `<unos-select-value>`。 */
+/** 自定义回显：返回值会写进 `<unsc-select-value>`。 */
 export type SelectFormatter = (labels: string[], values: string[]) => string
 
 type MoveTarget = 'first' | 'last' | 'next' | 'previous'
@@ -35,7 +35,7 @@ function createTypeahead(getTimeout: () => number) {
     }
   }
 
-  function match(char: string, options: UnosSelectOption[], from: number): UnosSelectOption | undefined {
+  function match(char: string, options: UnscSelectOption[], from: number): UnscSelectOption | undefined {
     if (timer !== undefined)
       clearTimeout(timer)
     timer = setTimeout(reset, getTimeout())
@@ -62,7 +62,7 @@ function isTypeaheadKey(event: KeyboardEvent) {
 }
 
 /**
- * `<unos-select>`：无样式下拉选择器（Web Component 版）。
+ * `<unsc-select>`：无样式下拉选择器（Web Component 版）。
  *
  * 行为与 Vue 版 `<Select />` 一致：焦点始终留在触发器上，高亮项通过
  * `aria-activedescendant` 告知读屏；方向键 / Home / End / 首字母跳转；
@@ -72,27 +72,27 @@ function isTypeaheadKey(event: KeyboardEvent) {
  *
  * @example
  * ```html
- * <unos-select value="bj" placeholder="选择城市" name="city">
- *   <unos-select-label>城市</unos-select-label>
- *   <unos-select-trigger><unos-select-value></unos-select-value></unos-select-trigger>
- *   <unos-select-options>
- *     <unos-select-option value="bj">北京</unos-select-option>
- *     <unos-select-option value="sh">上海</unos-select-option>
- *   </unos-select-options>
- * </unos-select>
+ * <unsc-select value="bj" placeholder="选择城市" name="city">
+ *   <unsc-select-label>城市</unsc-select-label>
+ *   <unsc-select-trigger><unsc-select-value></unsc-select-value></unsc-select-trigger>
+ *   <unsc-select-options>
+ *     <unsc-select-option value="bj">北京</unsc-select-option>
+ *     <unsc-select-option value="sh">上海</unsc-select-option>
+ *   </unsc-select-options>
+ * </unsc-select>
  * ```
  *
  * @fires change - 用户选中 / 取消选项后触发，`detail: { value }`
  * @fires openchange - 展开状态即将改变时触发，`detail: { open }`。可 `preventDefault()` 阻止
  */
-export class UnosSelect extends HTMLElement {
+export class UnscSelect extends HTMLElement {
   static formAssociated = true
   static observedAttributes = ['value', 'multiple', 'disabled', 'placeholder', 'open', 'name']
 
   #formatValue: SelectFormatter | null = null
   #values: string[] = []
   #open = false
-  #active: UnosSelectOption | null = null
+  #active: UnscSelectOption | null = null
   #defaultValues: string[] | null = null
   #internals: ElementInternals | null = null
   #typeahead = createTypeahead(() => Number(this.getAttribute('typeahead-timeout')) || 500)
@@ -149,7 +149,7 @@ export class UnosSelect extends HTMLElement {
     this.sync()
   }
 
-  /** 自定义 `<unos-select-value>` 的回显文字，例如多选时显示「已选 3 项」。 */
+  /** 自定义 `<unsc-select-value>` 的回显文字，例如多选时显示「已选 3 项」。 */
   get formatValue(): SelectFormatter | null {
     return this.#formatValue
   }
@@ -189,16 +189,16 @@ export class UnosSelect extends HTMLElement {
 
   // -- 部件 -------------------------------------------------------------
 
-  get trigger(): UnosSelectTrigger | null {
-    return ownParts<UnosSelectTrigger>(this, 'unos-select-trigger', ROOT)[0] ?? null
+  get trigger(): UnscSelectTrigger | null {
+    return ownParts<UnscSelectTrigger>(this, 'unsc-select-trigger', ROOT)[0] ?? null
   }
 
-  get listbox(): UnosSelectOptions | null {
-    return ownParts<UnosSelectOptions>(this, 'unos-select-options', ROOT)[0] ?? null
+  get listbox(): UnscSelectOptions | null {
+    return ownParts<UnscSelectOptions>(this, 'unsc-select-options', ROOT)[0] ?? null
   }
 
-  get options(): UnosSelectOption[] {
-    return ownParts<UnosSelectOption>(this, 'unos-select-option', ROOT)
+  get options(): UnscSelectOption[] {
+    return ownParts<UnscSelectOption>(this, 'unsc-select-option', ROOT)
   }
 
   /** 当前选中项的显示文字（按选中顺序）。选项不存在时回退到值本身。 */
@@ -327,15 +327,15 @@ export class UnosSelect extends HTMLElement {
     if (this.#active && (!options.includes(this.#active) || isDisabled(this.#active)))
       this.#active = null
 
-    const labels = ownParts<HTMLElement>(this, 'unos-select-label', ROOT)
-    const labelIds = labels.map(label => ensureId(label, 'unos-select-label')).join(' ') || null
+    const labels = ownParts<HTMLElement>(this, 'unsc-select-label', ROOT)
+    const labelIds = labels.map(label => ensureId(label, 'unsc-select-label')).join(' ') || null
 
     setAttr(this, 'data-state', state)
     setAttr(this, 'data-disabled', disabled && '')
     setAttr(this, 'data-placeholder', empty && '')
 
     if (listbox) {
-      ensureId(listbox, 'unos-select-options')
+      ensureId(listbox, 'unsc-select-options')
       setAttr(listbox, 'role', 'listbox')
       setAttr(listbox, 'aria-multiselectable', this.multiple && 'true')
       setAttr(listbox, 'aria-labelledby', labelIds)
@@ -344,7 +344,7 @@ export class UnosSelect extends HTMLElement {
     }
 
     if (trigger) {
-      ensureId(trigger, 'unos-select-trigger')
+      ensureId(trigger, 'unsc-select-trigger')
       setAttr(trigger, 'role', 'combobox')
       setAttr(trigger, 'tabindex', disabled ? '-1' : '0')
       setAttr(trigger, 'aria-haspopup', 'listbox')
@@ -359,7 +359,7 @@ export class UnosSelect extends HTMLElement {
     }
 
     for (const option of options) {
-      ensureId(option, 'unos-select-option')
+      ensureId(option, 'unsc-select-option')
       const selected = this.#values.includes(valueOf(option))
       setAttr(option, 'role', 'option')
       setAttr(option, 'aria-selected', String(selected))
@@ -369,15 +369,15 @@ export class UnosSelect extends HTMLElement {
       setAttr(option, 'data-disabled', isDisabled(option) && '')
     }
 
-    for (const group of ownParts<HTMLElement>(this, 'unos-select-group', ROOT)) {
+    for (const group of ownParts<HTMLElement>(this, 'unsc-select-group', ROOT)) {
       setAttr(group, 'role', 'group')
-      const title = Array.from(group.querySelectorAll<HTMLElement>('unos-select-group-label'))
-        .find(el => el.closest('unos-select-group') === group)
-      setAttr(group, 'aria-labelledby', title ? ensureId(title, 'unos-select-group-label') : null)
+      const title = Array.from(group.querySelectorAll<HTMLElement>('unsc-select-group-label'))
+        .find(el => el.closest('unsc-select-group') === group)
+      setAttr(group, 'aria-labelledby', title ? ensureId(title, 'unsc-select-group-label') : null)
     }
 
     const text = this.#displayText()
-    for (const display of ownParts<UnosSelectValue>(this, 'unos-select-value', ROOT)) {
+    for (const display of ownParts<UnscSelectValue>(this, 'unsc-select-value', ROOT)) {
       const content = empty ? (display.getAttribute('placeholder') ?? this.placeholder) : text(display)
       if (display.textContent !== content)
         display.textContent = content
@@ -392,7 +392,7 @@ export class UnosSelect extends HTMLElement {
   #displayText() {
     const labels = this.selectedLabels
     const values = [...this.#values]
-    return (display: UnosSelectValue) => this.formatValue
+    return (display: UnscSelectValue) => this.formatValue
       ? this.formatValue(labels, values)
       : labels.join(display.getAttribute('separator') ?? ', ')
   }
@@ -442,7 +442,7 @@ export class UnosSelect extends HTMLElement {
     return this.options.filter(option => !isDisabled(option) && isRendered(option))
   }
 
-  #setActive(option: UnosSelectOption | null, scroll = false) {
+  #setActive(option: UnscSelectOption | null, scroll = false) {
     this.#active = option
     this.sync()
     if (scroll)
@@ -494,28 +494,28 @@ export class UnosSelect extends HTMLElement {
   #onClick = (event: MouseEvent) => {
     if (this.disabled)
       return
-    const option = this.#ownPart<UnosSelectOption>(event.target, 'unos-select-option')
+    const option = this.#ownPart<UnscSelectOption>(event.target, 'unsc-select-option')
     if (option) {
       if (!isDisabled(option))
         this.select(valueOf(option))
       return
     }
-    if (this.#ownPart(event.target, 'unos-select-trigger')) {
+    if (this.#ownPart(event.target, 'unsc-select-trigger')) {
       this.setOpen(!this.#open)
       return
     }
-    if (this.#ownPart(event.target, 'unos-select-label'))
+    if (this.#ownPart(event.target, 'unsc-select-label'))
       this.trigger?.focus()
   }
 
   #onMousedown = (event: MouseEvent) => {
     // 点选项时不要把焦点从触发器上抢走 —— 焦点始终留在 combobox 上。
-    if (this.#ownPart(event.target, 'unos-select-options'))
+    if (this.#ownPart(event.target, 'unsc-select-options'))
       event.preventDefault()
   }
 
   #onPointermove = (event: Event) => {
-    const option = this.#ownPart<UnosSelectOption>(event.target, 'unos-select-option')
+    const option = this.#ownPart<UnscSelectOption>(event.target, 'unsc-select-option')
     if (option && !isDisabled(option) && option !== this.#active)
       this.#setActive(option)
   }
@@ -531,7 +531,7 @@ export class UnosSelect extends HTMLElement {
   }
 
   #onKeydown = (event: KeyboardEvent) => {
-    if (this.disabled || !this.#ownPart(event.target, 'unos-select-trigger'))
+    if (this.disabled || !this.#ownPart(event.target, 'unsc-select-trigger'))
       return
 
     switch (event.key) {
@@ -570,7 +570,7 @@ export class UnosSelect extends HTMLElement {
         return
       case 'Escape':
         if (this.#open && this.closeOnEscape) {
-          // 只收起浮层：阻止冒泡，外层的 `<unos-modal>` 不会跟着关。
+          // 只收起浮层：阻止冒泡，外层的 `<unsc-modal>` 不会跟着关。
           event.preventDefault()
           event.stopPropagation()
           this.setOpen(false)
@@ -603,23 +603,23 @@ function parseValueAttribute(raw: string | null, multiple: boolean): string[] {
   return raw.split(',').map(item => item.trim()).filter(Boolean)
 }
 
-/** `<unos-select-trigger>`：打开浮层的按钮，`role="combobox"`，焦点始终在它上面。 */
-export class UnosSelectTrigger extends UnosPart {}
+/** `<unsc-select-trigger>`：打开浮层的按钮，`role="combobox"`，焦点始终在它上面。 */
+export class UnscSelectTrigger extends UnscPart {}
 
 /**
- * `<unos-select-value>`：回显选中项文字，未选中时显示占位文字。
+ * `<unsc-select-value>`：回显选中项文字，未选中时显示占位文字。
  * 属性：`placeholder`（覆盖根节点的）、`separator`（多选分隔符，默认 `", "`）。
  */
-export class UnosSelectValue extends UnosPart {}
+export class UnscSelectValue extends UnscPart {}
 
-/** `<unos-select-options>`：选项列表浮层，`role="listbox"`。收起时带 `hidden`。 */
-export class UnosSelectOptions extends UnosPart {}
+/** `<unsc-select-options>`：选项列表浮层，`role="listbox"`。收起时带 `hidden`。 */
+export class UnscSelectOptions extends UnscPart {}
 
 /**
- * `<unos-select-option>`：单个选项，`role="option"`。
+ * `<unsc-select-option>`：单个选项，`role="option"`。
  * 属性：`value`（必填）、`disabled`、`label`（回显 / 首字母跳转用的文字，默认取文本内容）。
  */
-export class UnosSelectOption extends UnosPart {
+export class UnscSelectOption extends UnscPart {
   get value(): string {
     return this.getAttribute('value') ?? ''
   }
@@ -645,11 +645,11 @@ export class UnosSelectOption extends UnosPart {
   }
 }
 
-/** `<unos-select-label>`：可见标签，接到触发器与浮层的 `aria-labelledby`。点击会聚焦触发器。 */
-export class UnosSelectLabel extends UnosPart {}
+/** `<unsc-select-label>`：可见标签，接到触发器与浮层的 `aria-labelledby`。点击会聚焦触发器。 */
+export class UnscSelectLabel extends UnscPart {}
 
-/** `<unos-select-group>`：一组相关选项，`role="group"`。 */
-export class UnosSelectGroup extends UnosPart {}
+/** `<unsc-select-group>`：一组相关选项，`role="group"`。 */
+export class UnscSelectGroup extends UnscPart {}
 
-/** `<unos-select-group-label>`：分组标题，接到分组的 `aria-labelledby`。 */
-export class UnosSelectGroupLabel extends UnosPart {}
+/** `<unsc-select-group-label>`：分组标题，接到分组的 `aria-labelledby`。 */
+export class UnscSelectGroupLabel extends UnscPart {}

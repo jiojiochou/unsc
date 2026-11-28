@@ -344,7 +344,7 @@ describe('tabs：渲染', () => {
     ])
     await flushPromises()
 
-    expect(document.querySelector('[data-unos-tabs]')?.tagName).toBe('SECTION')
+    expect(document.querySelector('[data-unsc-tabs]')?.tagName).toBe('SECTION')
     expect(document.querySelector('[role="tablist"]')?.tagName).toBe('NAV')
     expect(document.querySelector('[role="tab"]')?.tagName).toBe('A')
     expect(document.querySelector('[role="tabpanel"]')?.tagName).toBe('ARTICLE')

@@ -1,5 +1,5 @@
 {
-  "name": "@unos/elements",
+  "name": "@unsc/elements",
   "version": "0.0.1",
   "description": "headless web components (custom elements), framework free",
   "sideEffects": [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SelectOptionValue } from '@unos/components'
+import type { SelectOptionValue } from '@unsc/components'
 import {
   Select,
   SelectGroup,
@@ -9,7 +9,7 @@ import {
   SelectOptions,
   SelectTrigger,
   SelectValue,
-} from '@unos/components'
+} from '@unsc/components'
 import { computed, ref } from 'vue'
 
 // 1. 基础用法：受控单选

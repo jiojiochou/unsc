@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TabValue } from '@unos/components'
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unos/components'
+import type { TabValue } from '@unsc/components'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unsc/components'
 import { computed, ref } from 'vue'
 
 // 1. 受控用法：选中项就是外面这个 ref，可以随时从外部改。

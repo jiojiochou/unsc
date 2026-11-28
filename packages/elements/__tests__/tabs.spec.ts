@@ -1,8 +1,8 @@
-import type { UnosTab, UnosTabs } from '../index'
+import type { UnscTab, UnscTabs } from '../index'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { defineUnosElements } from '../index'
+import { defineUnscElements } from '../index'
 
-beforeAll(() => defineUnosElements())
+beforeAll(() => defineUnscElements())
 afterEach(() => {
   document.body.innerHTML = ''
 })
@@ -11,21 +11,21 @@ const flush = () => new Promise(resolve => setTimeout(resolve))
 
 function mount(attrs = '', extra = '') {
   document.body.innerHTML = `
-    <unos-tabs ${attrs}>
-      <unos-tab-list aria-label="设置">
-        <unos-tab value="a">A</unos-tab>
-        <unos-tab value="b">B</unos-tab>
-        <unos-tab value="c" ${extra}>C</unos-tab>
-      </unos-tab-list>
-      <unos-tab-panels>
-        <unos-tab-panel value="a">panel a</unos-tab-panel>
-        <unos-tab-panel value="b">panel b</unos-tab-panel>
-        <unos-tab-panel value="c">panel c</unos-tab-panel>
-      </unos-tab-panels>
-    </unos-tabs>`
-  const root = document.querySelector('unos-tabs') as UnosTabs
-  const tabs = Array.from(document.querySelectorAll('unos-tab')) as UnosTab[]
-  const panels = Array.from(document.querySelectorAll('unos-tab-panel')) as HTMLElement[]
+    <unsc-tabs ${attrs}>
+      <unsc-tab-list aria-label="设置">
+        <unsc-tab value="a">A</unsc-tab>
+        <unsc-tab value="b">B</unsc-tab>
+        <unsc-tab value="c" ${extra}>C</unsc-tab>
+      </unsc-tab-list>
+      <unsc-tab-panels>
+        <unsc-tab-panel value="a">panel a</unsc-tab-panel>
+        <unsc-tab-panel value="b">panel b</unsc-tab-panel>
+        <unsc-tab-panel value="c">panel c</unsc-tab-panel>
+      </unsc-tab-panels>
+    </unsc-tabs>`
+  const root = document.querySelector('unsc-tabs') as UnscTabs
+  const tabs = Array.from(document.querySelectorAll('unsc-tab')) as UnscTab[]
+  const panels = Array.from(document.querySelectorAll('unsc-tab-panel')) as HTMLElement[]
   return { root, tabs, panels }
 }
 
@@ -33,7 +33,7 @@ function key(el: Element, k: string) {
   el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))
 }
 
-describe('unos-tabs', () => {
+describe('unsc-tabs', () => {
   it('默认选中第一个标签，并连接 ARIA', () => {
     const { root, tabs, panels } = mount()
     expect(root.value).toBe('a')
@@ -45,7 +45,7 @@ describe('unos-tabs', () => {
     expect(panels[0].getAttribute('aria-labelledby')).toBe(tabs[0].id)
     expect(panels[0].hasAttribute('hidden')).toBe(false)
     expect(panels[1].hasAttribute('hidden')).toBe(true)
-    expect(document.querySelector('unos-tab-list')!.getAttribute('role')).toBe('tablist')
+    expect(document.querySelector('unsc-tab-list')!.getAttribute('role')).toBe('tablist')
   })
 
   it('value 属性决定初始选中项', () => {
@@ -91,7 +91,7 @@ describe('unos-tabs', () => {
 
   it('纵向时使用上下方向键', () => {
     const { root, tabs } = mount('orientation="vertical"')
-    expect(document.querySelector('unos-tab-list')!.getAttribute('aria-orientation')).toBe('vertical')
+    expect(document.querySelector('unsc-tab-list')!.getAttribute('aria-orientation')).toBe('vertical')
     key(tabs[0], 'ArrowRight')
     expect(root.value).toBe('a')
     key(tabs[0], 'ArrowDown')
@@ -128,7 +128,7 @@ describe('unos-tabs', () => {
 
   it('动态插入的标签按文档顺序参与导航', async () => {
     const { root, tabs } = mount()
-    const inserted = document.createElement('unos-tab')
+    const inserted = document.createElement('unsc-tab')
     inserted.setAttribute('value', 'x')
     tabs[0].after(inserted)
     await flush()
@@ -138,18 +138,18 @@ describe('unos-tabs', () => {
 
   it('嵌套的 tabs 互不干扰', () => {
     document.body.innerHTML = `
-      <unos-tabs id="outer">
-        <unos-tab-list><unos-tab value="o1">o1</unos-tab><unos-tab value="o2">o2</unos-tab></unos-tab-list>
-        <unos-tab-panel value="o1">
-          <unos-tabs id="inner">
-            <unos-tab-list><unos-tab value="i1">i1</unos-tab><unos-tab value="i2">i2</unos-tab></unos-tab-list>
-          </unos-tabs>
-        </unos-tab-panel>
-      </unos-tabs>`
-    const outer = document.querySelector('#outer') as UnosTabs
-    const inner = document.querySelector('#inner') as UnosTabs
+      <unsc-tabs id="outer">
+        <unsc-tab-list><unsc-tab value="o1">o1</unsc-tab><unsc-tab value="o2">o2</unsc-tab></unsc-tab-list>
+        <unsc-tab-panel value="o1">
+          <unsc-tabs id="inner">
+            <unsc-tab-list><unsc-tab value="i1">i1</unsc-tab><unsc-tab value="i2">i2</unsc-tab></unsc-tab-list>
+          </unsc-tabs>
+        </unsc-tab-panel>
+      </unsc-tabs>`
+    const outer = document.querySelector('#outer') as UnscTabs
+    const inner = document.querySelector('#inner') as UnscTabs
     expect(outer.tabs).toHaveLength(2)
-    ;(inner.tabs[1] as UnosTab).click()
+    ;(inner.tabs[1] as UnscTab).click()
     expect(inner.value).toBe('i2')
     expect(outer.value).toBe('o1')
   })

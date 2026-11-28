@@ -1,8 +1,8 @@
-import type { UnosModal } from '../index'
+import type { UnscModal } from '../index'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { defineUnosElements } from '../index'
+import { defineUnscElements } from '../index'
 
-beforeAll(() => defineUnosElements())
+beforeAll(() => defineUnscElements())
 afterEach(() => {
   document.body.innerHTML = ''
   document.body.removeAttribute('style')
@@ -11,20 +11,20 @@ afterEach(() => {
 function mount(attrs = '', inner = '') {
   document.body.innerHTML = `
     <main id="app"><button id="opener">open</button></main>
-    <unos-modal ${attrs}>
-      <unos-modal-overlay></unos-modal-overlay>
-      <unos-modal-panel>
-        <unos-modal-title>标题</unos-modal-title>
-        <unos-modal-description>描述</unos-modal-description>
-        <unos-modal-content>
+    <unsc-modal ${attrs}>
+      <unsc-modal-overlay></unsc-modal-overlay>
+      <unsc-modal-panel>
+        <unsc-modal-title>标题</unsc-modal-title>
+        <unsc-modal-description>描述</unsc-modal-description>
+        <unsc-modal-content>
           <input id="first">
           <button id="second">second</button>
           ${inner}
-        </unos-modal-content>
-        <unos-modal-close>知道了</unos-modal-close>
-      </unos-modal-panel>
-    </unos-modal>`
-  const modal = document.querySelector('unos-modal') as UnosModal
+        </unsc-modal-content>
+        <unsc-modal-close>知道了</unsc-modal-close>
+      </unsc-modal-panel>
+    </unsc-modal>`
+  const modal = document.querySelector('unsc-modal') as UnscModal
   const opener = document.querySelector('#opener') as HTMLButtonElement
   return { modal, opener }
 }
@@ -35,20 +35,20 @@ function key(el: Element, k: string, init: KeyboardEventInit = {}) {
   return event
 }
 
-describe('unos-modal', () => {
+describe('unsc-modal', () => {
   it('关闭时 hidden，打开后连接 ARIA', () => {
     const { modal } = mount()
     expect(modal.hasAttribute('hidden')).toBe(true)
     expect(modal.dataset.state).toBe('closed')
     modal.open = true
-    const title = document.querySelector('unos-modal-title')!
-    const desc = document.querySelector('unos-modal-description')!
+    const title = document.querySelector('unsc-modal-title')!
+    const desc = document.querySelector('unsc-modal-description')!
     expect(modal.hasAttribute('hidden')).toBe(false)
     expect(modal.getAttribute('role')).toBe('dialog')
     expect(modal.getAttribute('aria-modal')).toBe('true')
     expect(modal.getAttribute('aria-labelledby')).toBe(title.id)
     expect(modal.getAttribute('aria-describedby')).toBe(desc.id)
-    expect(document.querySelector('unos-modal-panel')!.getAttribute('data-state')).toBe('open')
+    expect(document.querySelector('unsc-modal-panel')!.getAttribute('data-state')).toBe('open')
   })
 
   it('打开时聚焦第一个可聚焦元素，关闭后还原焦点', () => {
@@ -108,18 +108,18 @@ describe('unos-modal', () => {
   it('点击遮罩自身关闭，close-on-overlay-click="false" 时不关', () => {
     const { modal } = mount()
     modal.show()
-    ;(document.querySelector('unos-modal-overlay') as HTMLElement).click()
+    ;(document.querySelector('unsc-modal-overlay') as HTMLElement).click()
     expect(modal.open).toBe(false)
 
     modal.setAttribute('close-on-overlay-click', 'false')
     modal.show()
-    ;(document.querySelector('unos-modal-overlay') as HTMLElement).click()
+    ;(document.querySelector('unsc-modal-overlay') as HTMLElement).click()
     expect(modal.open).toBe(true)
   })
 
-  it('unos-modal-close 与 [data-modal-close] 都能关闭，支持 Enter', () => {
+  it('unsc-modal-close 与 [data-modal-close] 都能关闭，支持 Enter', () => {
     const { modal } = mount('', '<button id="native" data-modal-close>x</button>')
-    const close = document.querySelector('unos-modal-close') as HTMLElement
+    const close = document.querySelector('unsc-modal-close') as HTMLElement
     expect(close.getAttribute('role')).toBe('button')
     modal.show()
     close.click()
@@ -137,7 +137,7 @@ describe('unos-modal', () => {
   it('tab 在弹窗内循环', () => {
     const { modal } = mount()
     modal.show()
-    const close = document.querySelector('unos-modal-close') as HTMLElement
+    const close = document.querySelector('unsc-modal-close') as HTMLElement
     close.focus()
     expect(key(close, 'Tab').defaultPrevented).toBe(true)
     expect(document.activeElement!.id).toBe('first')
@@ -162,12 +162,12 @@ describe('unos-modal', () => {
 
   it('嵌套：Escape 只关最上层，滚动锁引用计数', () => {
     document.body.innerHTML = `
-      <unos-modal id="outer">
+      <unsc-modal id="outer">
         <button>outer</button>
-        <unos-modal id="inner"><button>inner</button></unos-modal>
-      </unos-modal>`
-    const outer = document.querySelector('#outer') as UnosModal
-    const inner = document.querySelector('#inner') as UnosModal
+        <unsc-modal id="inner"><button>inner</button></unsc-modal>
+      </unsc-modal>`
+    const outer = document.querySelector('#outer') as UnscModal
+    const inner = document.querySelector('#inner') as UnscModal
     outer.show()
     inner.show()
     key(document.body, 'Escape')
@@ -188,15 +188,15 @@ describe('unos-modal', () => {
 
   it('展开中的 select 先吃掉 Escape', async () => {
     const { modal } = mount('', `
-      <unos-select>
-        <unos-select-trigger id="trigger"></unos-select-trigger>
-        <unos-select-options><unos-select-option value="a">a</unos-select-option></unos-select-options>
-      </unos-select>`)
+      <unsc-select>
+        <unsc-select-trigger id="trigger"></unsc-select-trigger>
+        <unsc-select-options><unsc-select-option value="a">a</unsc-select-option></unsc-select-options>
+      </unsc-select>`)
     modal.show()
     const trigger = document.querySelector('#trigger') as HTMLElement
     trigger.click()
     key(trigger, 'Escape')
-    expect((document.querySelector('unos-select') as any).open).toBe(false)
+    expect((document.querySelector('unsc-select') as any).open).toBe(false)
     expect(modal.open).toBe(true)
     key(trigger, 'Escape')
     expect(modal.open).toBe(false)

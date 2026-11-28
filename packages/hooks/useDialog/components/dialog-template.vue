@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, DialogOverlay, DialogPanel, DialogTitle } from '@unos/components'
+import { Dialog, DialogOverlay, DialogPanel, DialogTitle } from '@unsc/components'
 import { defineProps } from 'vue'
 
 const props = defineProps({

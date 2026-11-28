@@ -53,16 +53,18 @@ importers:
 
   packages/components:
     dependencies:
-      '@unos/hooks':
+      '@unsc/hooks':
         specifier: workspace:^
         version: link:../hooks
       '@vueuse/core':
         specifier: ^13.4.0
         version: 13.4.0(vue@3.5.41(typescript@5.9.3))
 
+  packages/elements: {}
+
   packages/hooks:
     dependencies:
-      '@unos/components':
+      '@unsc/components':
         specifier: workspace:^
         version: link:../components
       dayjs:
@@ -71,16 +73,16 @@ importers:
 
   packages/ripe:
     dependencies:
-      '@unos/components':
+      '@unsc/components':
         specifier: workspace:^
         version: link:../components
 
   playground:
     dependencies:
-      '@unos/components':
+      '@unsc/components':
         specifier: workspace:^
         version: link:../packages/components
-      '@unos/hooks':
+      '@unsc/hooks':
         specifier: workspace:^
         version: link:../packages/hooks
       vue:

@@ -1,6 +1,6 @@
-import { ensureId, isDisabled, isRendered, nextIndex, ownParts, readBool, setAttr, UnosPart, upgradeProperty, valueOf } from './shared'
+import { ensureId, isDisabled, isRendered, nextIndex, ownParts, readBool, setAttr, UnscPart, upgradeProperty, valueOf } from './shared'
 
-const ROOT = 'unos-tabs'
+const ROOT = 'unsc-tabs'
 
 export type TabsOrientation = 'horizontal' | 'vertical'
 export type TabsActivationMode = 'automatic' | 'manual'
@@ -10,7 +10,7 @@ export interface TabsChangeDetail {
 }
 
 /**
- * `<unos-tabs>`：无样式标签页（Web Component 版）。
+ * `<unsc-tabs>`：无样式标签页（Web Component 版）。
  *
  * 行为与 Vue 版 `<Tabs />` 一致：漫游 tabindex、方向键 / Home / End 导航、
  * 自动 / 手动激活、ARIA 双向连接、选中项被禁用或移除后回退到第一个可用标签。
@@ -19,19 +19,19 @@ export interface TabsChangeDetail {
  *
  * @example
  * ```html
- * <unos-tabs value="account">
- *   <unos-tab-list aria-label="设置">
- *     <unos-tab value="account">账户</unos-tab>
- *     <unos-tab value="password">密码</unos-tab>
- *   </unos-tab-list>
- *   <unos-tab-panel value="account">……</unos-tab-panel>
- *   <unos-tab-panel value="password">……</unos-tab-panel>
- * </unos-tabs>
+ * <unsc-tabs value="account">
+ *   <unsc-tab-list aria-label="设置">
+ *     <unsc-tab value="account">账户</unsc-tab>
+ *     <unsc-tab value="password">密码</unsc-tab>
+ *   </unsc-tab-list>
+ *   <unsc-tab-panel value="account">……</unsc-tab-panel>
+ *   <unsc-tab-panel value="password">……</unsc-tab-panel>
+ * </unsc-tabs>
  * ```
  *
  * @fires change - 选中项因用户操作改变后触发，`detail: { value }`
  */
-export class UnosTabs extends HTMLElement {
+export class UnscTabs extends HTMLElement {
   static observedAttributes = ['value', 'orientation', 'activation-mode']
 
   #value: string | null = null
@@ -99,12 +99,12 @@ export class UnosTabs extends HTMLElement {
   }
 
   /** 属于这一组的全部标签（文档顺序，已排除嵌套 tabs 中的）。 */
-  get tabs(): UnosTab[] {
-    return ownParts<UnosTab>(this, 'unos-tab', ROOT)
+  get tabs(): UnscTab[] {
+    return ownParts<UnscTab>(this, 'unsc-tab', ROOT)
   }
 
-  get panels(): UnosTabPanel[] {
-    return ownParts<UnosTabPanel>(this, 'unos-tab-panel', ROOT)
+  get panels(): UnscTabPanel[] {
+    return ownParts<UnscTabPanel>(this, 'unsc-tab-panel', ROOT)
   }
 
   /** 选中某个标签，`emit` 为 true 时派发 `change`。 */
@@ -141,16 +141,16 @@ export class UnosTabs extends HTMLElement {
 
     setAttr(this, 'data-orientation', orientation)
 
-    for (const list of ownParts<HTMLElement>(this, 'unos-tab-list', ROOT)) {
+    for (const list of ownParts<HTMLElement>(this, 'unsc-tab-list', ROOT)) {
       setAttr(list, 'role', 'tablist')
       setAttr(list, 'aria-orientation', orientation)
       setAttr(list, 'data-orientation', orientation)
     }
 
     for (const tab of tabs)
-      ensureId(tab, 'unos-tab')
+      ensureId(tab, 'unsc-tab')
     for (const panel of panels)
-      ensureId(panel, 'unos-tab-panel')
+      ensureId(panel, 'unsc-tab-panel')
 
     for (const tab of tabs) {
       const selected = valueOf(tab) === this.#value
@@ -176,12 +176,12 @@ export class UnosTabs extends HTMLElement {
       setAttr(panel, 'hidden', !selected && '')
     }
 
-    for (const group of ownParts<HTMLElement>(this, 'unos-tab-panels', ROOT))
+    for (const group of ownParts<HTMLElement>(this, 'unsc-tab-panels', ROOT))
       setAttr(group, 'data-orientation', orientation)
   }
 
-  #ownTab(target: EventTarget | null): UnosTab | null {
-    const tab = (target as Element | null)?.closest?.('unos-tab') as UnosTab | null
+  #ownTab(target: EventTarget | null): UnscTab | null {
+    const tab = (target as Element | null)?.closest?.('unsc-tab') as UnscTab | null
     return tab && tab.parentElement?.closest(ROOT) === this ? tab : null
   }
 
@@ -230,11 +230,11 @@ export class UnosTabs extends HTMLElement {
   }
 }
 
-/** `<unos-tab-list>`：标签容器，`role="tablist"`。 */
-export class UnosTabList extends UnosPart {}
+/** `<unsc-tab-list>`：标签容器，`role="tablist"`。 */
+export class UnscTabList extends UnscPart {}
 
-/** `<unos-tab>`：单个标签，`role="tab"`。属性：`value`（必填）、`disabled`。 */
-export class UnosTab extends UnosPart {
+/** `<unsc-tab>`：单个标签，`role="tab"`。属性：`value`（必填）、`disabled`。 */
+export class UnscTab extends UnscPart {
   get value(): string {
     return this.getAttribute('value') ?? ''
   }
@@ -252,11 +252,11 @@ export class UnosTab extends UnosPart {
   }
 }
 
-/** `<unos-tab-panels>`：面板容器，纯布局用，可省略。 */
-export class UnosTabPanels extends UnosPart {}
+/** `<unsc-tab-panels>`：面板容器，纯布局用，可省略。 */
+export class UnscTabPanels extends UnscPart {}
 
-/** `<unos-tab-panel>`：单个面板，`role="tabpanel"`。属性：`value`（必填）。 */
-export class UnosTabPanel extends UnosPart {
+/** `<unsc-tab-panel>`：单个面板，`role="tabpanel"`。属性：`value`（必填）。 */
+export class UnscTabPanel extends UnscPart {
   get value(): string {
     return this.getAttribute('value') ?? ''
   }

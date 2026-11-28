@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unos/components'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unsc/components'
 import ModalDemo from './demos/modal-demo.vue'
 import SelectDemo from './demos/select-demo.vue'
 import TabsDemo from './demos/tabs-demo.vue'

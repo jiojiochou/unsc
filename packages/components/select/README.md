@@ -4,7 +4,7 @@
 
 ```vue
 <script setup lang="ts">
-import { Select, SelectOption, SelectOptions, SelectTrigger, SelectValue } from '@unos/components'
+import { Select, SelectOption, SelectOptions, SelectTrigger, SelectValue } from '@unsc/components'
 import { ref } from 'vue'
 
 const city = ref('bj')
@@ -181,7 +181,7 @@ const city = ref('bj')
 此时浮层留在 DOM 中，收起时标记 `hidden` 并带上 `data-state="closed"`。注意 `hidden` 等同于 `display: none`，需要过渡动画的话用 CSS 覆盖掉它：
 
 ```css
-[data-unos-select-options][hidden] {
+[data-unsc-select-options][hidden] {
   display: block;
   opacity: 0;
   pointer-events: none;
@@ -191,7 +191,7 @@ const city = ref('bj')
 
 ### 定位标记属性
 
-每个部件还会渲染一个标记属性（`data-unos-select`、`data-unos-select-trigger`、`data-unos-select-value`、`data-unos-select-options`、`data-unos-select-option`、`data-unos-select-label`、`data-unos-select-group`、`data-unos-select-group-label`），可以用来写全局默认样式或在测试里定位。
+每个部件还会渲染一个标记属性（`data-unsc-select`、`data-unsc-select-trigger`、`data-unsc-select-value`、`data-unsc-select-options`、`data-unsc-select-option`、`data-unsc-select-label`、`data-unsc-select-group`、`data-unsc-select-group-label`），可以用来写全局默认样式或在测试里定位。
 
 ### 插槽参数
 

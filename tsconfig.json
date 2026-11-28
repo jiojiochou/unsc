@@ -7,7 +7,7 @@
     "moduleResolution": "node", // 指定模块解析策略
     "ignoreDeprecations": "6.0",
     "paths": {
-      "@unos/*": ["packages/*"]
+      "@unsc/*": ["packages/*"]
     },
     "resolveJsonModule": true, // 允许导入JSON文件
     "strict": true, // 严格模式

@@ -1,23 +1,23 @@
 import {
-  UnosModal,
-  UnosModalClose,
-  UnosModalContent,
-  UnosModalDescription,
-  UnosModalOverlay,
-  UnosModalPanel,
-  UnosModalTitle,
+  UnscModal,
+  UnscModalClose,
+  UnscModalContent,
+  UnscModalDescription,
+  UnscModalOverlay,
+  UnscModalPanel,
+  UnscModalTitle,
 } from './src/modal'
 import {
-  UnosSelect,
-  UnosSelectGroup,
-  UnosSelectGroupLabel,
-  UnosSelectLabel,
-  UnosSelectOption,
-  UnosSelectOptions,
-  UnosSelectTrigger,
-  UnosSelectValue,
+  UnscSelect,
+  UnscSelectGroup,
+  UnscSelectGroupLabel,
+  UnscSelectLabel,
+  UnscSelectOption,
+  UnscSelectOptions,
+  UnscSelectTrigger,
+  UnscSelectValue,
 } from './src/select'
-import { UnosTab, UnosTabList, UnosTabPanel, UnosTabPanels, UnosTabs } from './src/tabs'
+import { UnscTab, UnscTabList, UnscTabPanel, UnscTabPanels, UnscTabs } from './src/tabs'
 
 export * from './src/modal'
 export * from './src/select'
@@ -25,28 +25,28 @@ export * from './src/tabs'
 
 /** 标签名 → 元素类。 */
 export const elements = {
-  'unos-modal': UnosModal,
-  'unos-modal-overlay': UnosModalOverlay,
-  'unos-modal-panel': UnosModalPanel,
-  'unos-modal-title': UnosModalTitle,
-  'unos-modal-description': UnosModalDescription,
-  'unos-modal-content': UnosModalContent,
-  'unos-modal-close': UnosModalClose,
+  'unsc-modal': UnscModal,
+  'unsc-modal-overlay': UnscModalOverlay,
+  'unsc-modal-panel': UnscModalPanel,
+  'unsc-modal-title': UnscModalTitle,
+  'unsc-modal-description': UnscModalDescription,
+  'unsc-modal-content': UnscModalContent,
+  'unsc-modal-close': UnscModalClose,
 
-  'unos-select': UnosSelect,
-  'unos-select-trigger': UnosSelectTrigger,
-  'unos-select-value': UnosSelectValue,
-  'unos-select-options': UnosSelectOptions,
-  'unos-select-option': UnosSelectOption,
-  'unos-select-label': UnosSelectLabel,
-  'unos-select-group': UnosSelectGroup,
-  'unos-select-group-label': UnosSelectGroupLabel,
+  'unsc-select': UnscSelect,
+  'unsc-select-trigger': UnscSelectTrigger,
+  'unsc-select-value': UnscSelectValue,
+  'unsc-select-options': UnscSelectOptions,
+  'unsc-select-option': UnscSelectOption,
+  'unsc-select-label': UnscSelectLabel,
+  'unsc-select-group': UnscSelectGroup,
+  'unsc-select-group-label': UnscSelectGroupLabel,
 
-  'unos-tabs': UnosTabs,
-  'unos-tab-list': UnosTabList,
-  'unos-tab': UnosTab,
-  'unos-tab-panels': UnosTabPanels,
-  'unos-tab-panel': UnosTabPanel,
+  'unsc-tabs': UnscTabs,
+  'unsc-tab-list': UnscTabList,
+  'unsc-tab': UnscTab,
+  'unsc-tab-panels': UnscTabPanels,
+  'unsc-tab-panel': UnscTabPanel,
 } as const
 
 /**
@@ -54,9 +54,9 @@ export const elements = {
  *
  * 部件先于根组件注册 —— 根组件升级时会读取部件上的 `value` 等属性访问器。
  */
-export function defineUnosElements(registry: CustomElementRegistry = customElements) {
+export function defineUnscElements(registry: CustomElementRegistry = customElements) {
   const entries = Object.entries(elements)
-  const roots = new Set(['unos-modal', 'unos-select', 'unos-tabs'])
+  const roots = new Set(['unsc-modal', 'unsc-select', 'unsc-tabs'])
   for (const [tag, ctor] of [...entries.filter(([t]) => !roots.has(t)), ...entries.filter(([t]) => roots.has(t))]) {
     if (!registry.get(tag))
       registry.define(tag, ctor)
@@ -65,25 +65,25 @@ export function defineUnosElements(registry: CustomElementRegistry = customEleme
 
 declare global {
   interface HTMLElementTagNameMap {
-    'unos-modal': UnosModal
-    'unos-modal-overlay': UnosModalOverlay
-    'unos-modal-panel': UnosModalPanel
-    'unos-modal-title': UnosModalTitle
-    'unos-modal-description': UnosModalDescription
-    'unos-modal-content': UnosModalContent
-    'unos-modal-close': UnosModalClose
-    'unos-select': UnosSelect
-    'unos-select-trigger': UnosSelectTrigger
-    'unos-select-value': UnosSelectValue
-    'unos-select-options': UnosSelectOptions
-    'unos-select-option': UnosSelectOption
-    'unos-select-label': UnosSelectLabel
-    'unos-select-group': UnosSelectGroup
-    'unos-select-group-label': UnosSelectGroupLabel
-    'unos-tabs': UnosTabs
-    'unos-tab-list': UnosTabList
-    'unos-tab': UnosTab
-    'unos-tab-panels': UnosTabPanels
-    'unos-tab-panel': UnosTabPanel
+    'unsc-modal': UnscModal
+    'unsc-modal-overlay': UnscModalOverlay
+    'unsc-modal-panel': UnscModalPanel
+    'unsc-modal-title': UnscModalTitle
+    'unsc-modal-description': UnscModalDescription
+    'unsc-modal-content': UnscModalContent
+    'unsc-modal-close': UnscModalClose
+    'unsc-select': UnscSelect
+    'unsc-select-trigger': UnscSelectTrigger
+    'unsc-select-value': UnscSelectValue
+    'unsc-select-options': UnscSelectOptions
+    'unsc-select-option': UnscSelectOption
+    'unsc-select-label': UnscSelectLabel
+    'unsc-select-group': UnscSelectGroup
+    'unsc-select-group-label': UnscSelectGroupLabel
+    'unsc-tabs': UnscTabs
+    'unsc-tab-list': UnscTabList
+    'unsc-tab': UnscTab
+    'unsc-tab-panels': UnscTabPanels
+    'unsc-tab-panel': UnscTabPanel
   }
 }

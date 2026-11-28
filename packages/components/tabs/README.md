@@ -4,7 +4,7 @@
 
 ```vue
 <script setup lang="ts">
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unos/components'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unsc/components'
 import { ref } from 'vue'
 
 const active = ref('account')
@@ -117,7 +117,7 @@ const active = ref('account')
 此时所有面板都留在 DOM 中，未选中的那些标记 `hidden` 并带上 `data-state="inactive"`。注意 `hidden` 等同于 `display: none`，需要面板做进出场过渡的话，用 CSS 覆盖掉它：
 
 ```css
-[data-unos-tab-panel][hidden] {
+[data-unsc-tab-panel][hidden] {
   display: block;
   opacity: 0;
   pointer-events: none;
@@ -127,7 +127,7 @@ const active = ref('account')
 
 ### 定位标记属性
 
-每个部件还会渲染一个标记属性（`data-unos-tabs`、`data-unos-tab-list`、`data-unos-tab`、`data-unos-tab-panels`、`data-unos-tab-panel`），可以用来写全局默认样式或在测试里定位。
+每个部件还会渲染一个标记属性（`data-unsc-tabs`、`data-unsc-tab-list`、`data-unsc-tab`、`data-unsc-tab-panels`、`data-unsc-tab-panel`），可以用来写全局默认样式或在测试里定位。
 
 ### 插槽参数
 

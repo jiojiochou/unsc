@@ -1,4 +1,4 @@
-// 副作用入口：`import '@unos/elements/define'` 即注册全部 `<unos-*>` 元素。
-import { defineUnosElements } from './index'
+// 副作用入口：`import '@unsc/elements/define'` 即注册全部 `<unsc-*>` 元素。
+import { defineUnscElements } from './index'
 
-defineUnosElements()
+defineUnscElements()

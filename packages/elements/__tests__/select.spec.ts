@@ -1,8 +1,8 @@
-import type { UnosSelect, UnosSelectOption } from '../index'
+import type { UnscSelect, UnscSelectOption } from '../index'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { defineUnosElements } from '../index'
+import { defineUnscElements } from '../index'
 
-beforeAll(() => defineUnosElements())
+beforeAll(() => defineUnscElements())
 afterEach(() => {
   document.body.innerHTML = ''
 })
@@ -12,22 +12,22 @@ const flush = () => new Promise(resolve => setTimeout(resolve))
 function mount(attrs = '', items?: string) {
   document.body.innerHTML = `
     <button id="outside">outside</button>
-    <unos-select placeholder="选择城市" ${attrs}>
-      <unos-select-label>城市</unos-select-label>
-      <unos-select-trigger><unos-select-value></unos-select-value></unos-select-trigger>
-      <unos-select-options>
+    <unsc-select placeholder="选择城市" ${attrs}>
+      <unsc-select-label>城市</unsc-select-label>
+      <unsc-select-trigger><unsc-select-value></unsc-select-value></unsc-select-trigger>
+      <unsc-select-options>
         ${items ?? `
-        <unos-select-option value="bj">Beijing</unos-select-option>
-        <unos-select-option value="sh">Shanghai</unos-select-option>
-        <unos-select-option value="sz" disabled>Shenzhen</unos-select-option>
-        <unos-select-option value="gz">Guangzhou</unos-select-option>`}
-      </unos-select-options>
-    </unos-select>`
-  const root = document.querySelector('unos-select') as UnosSelect
-  const trigger = document.querySelector('unos-select-trigger') as HTMLElement
-  const display = document.querySelector('unos-select-value') as HTMLElement
-  const listbox = document.querySelector('unos-select-options') as HTMLElement
-  const options = Array.from(document.querySelectorAll('unos-select-option')) as UnosSelectOption[]
+        <unsc-select-option value="bj">Beijing</unsc-select-option>
+        <unsc-select-option value="sh">Shanghai</unsc-select-option>
+        <unsc-select-option value="sz" disabled>Shenzhen</unsc-select-option>
+        <unsc-select-option value="gz">Guangzhou</unsc-select-option>`}
+      </unsc-select-options>
+    </unsc-select>`
+  const root = document.querySelector('unsc-select') as UnscSelect
+  const trigger = document.querySelector('unsc-select-trigger') as HTMLElement
+  const display = document.querySelector('unsc-select-value') as HTMLElement
+  const listbox = document.querySelector('unsc-select-options') as HTMLElement
+  const options = Array.from(document.querySelectorAll('unsc-select-option')) as UnscSelectOption[]
   return { root, trigger, display, listbox, options }
 }
 
@@ -37,10 +37,10 @@ function key(el: Element, k: string, init: KeyboardEventInit = {}) {
   return event
 }
 
-describe('unos-select', () => {
+describe('unsc-select', () => {
   it('渲染 ARIA 结构，收起时浮层 hidden', () => {
     const { trigger, listbox, options, display } = mount()
-    const label = document.querySelector('unos-select-label')!
+    const label = document.querySelector('unsc-select-label')!
     expect(trigger.getAttribute('role')).toBe('combobox')
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
     expect(trigger.getAttribute('aria-controls')).toBe(listbox.id)
@@ -163,9 +163,9 @@ describe('unos-select', () => {
 
   it('首字母连按同一字母在候选项之间循环', () => {
     const { trigger, options } = mount('', `
-      <unos-select-option value="1">Banana</unos-select-option>
-      <unos-select-option value="2">Berry</unos-select-option>
-      <unos-select-option value="3">Cherry</unos-select-option>`)
+      <unsc-select-option value="1">Banana</unsc-select-option>
+      <unsc-select-option value="2">Berry</unsc-select-option>
+      <unsc-select-option value="3">Cherry</unsc-select-option>`)
     key(trigger, 'b')
     expect(trigger.getAttribute('aria-activedescendant')).toBe(options[0].id)
     key(trigger, 'b')
@@ -221,12 +221,12 @@ describe('unos-select', () => {
 
   it('分组连接 aria-labelledby', () => {
     mount('', `
-      <unos-select-group>
-        <unos-select-group-label>华北</unos-select-group-label>
-        <unos-select-option value="bj">Beijing</unos-select-option>
-      </unos-select-group>`)
-    const group = document.querySelector('unos-select-group')!
-    const title = document.querySelector('unos-select-group-label')!
+      <unsc-select-group>
+        <unsc-select-group-label>华北</unsc-select-group-label>
+        <unsc-select-option value="bj">Beijing</unsc-select-option>
+      </unsc-select-group>`)
+    const group = document.querySelector('unsc-select-group')!
+    const title = document.querySelector('unsc-select-group-label')!
     expect(group.getAttribute('role')).toBe('group')
     expect(group.getAttribute('aria-labelledby')).toBe(title.id)
   })

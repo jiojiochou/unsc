@@ -455,7 +455,7 @@ export const Select = defineComponent({
       mergeProps(
         {
           'ref': rootEl,
-          'data-unos-select': '',
+          'data-unsc-select': '',
           // 样式钩子：用户 CSS 中的 `[data-state="open"] { … }`。
           'data-state': open.value ? 'open' : 'closed',
           'data-disabled': props.disabled ? '' : undefined,

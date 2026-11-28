@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
 // 通用辅助函数
 //
-// 与 `@unos/components` 中的实现保持一致，但这里不依赖 Vue，
-// 所以单独复制一份，保证 `@unos/elements` 零依赖。
+// 与 `@unsc/components` 中的实现保持一致，但这里不依赖 Vue，
+// 所以单独复制一份，保证 `@unsc/elements` 零依赖。
 // ---------------------------------------------------------------------------
 
 let uid = 0
@@ -84,7 +84,7 @@ export function upgradeProperty(el: HTMLElement, prop: string) {
 }
 
 /** 部件基类：没有行为，只是让标签成为已定义的元素，方便 `:defined` 选择器与属性访问。 */
-export class UnosPart extends HTMLElement {}
+export class UnscPart extends HTMLElement {}
 
 // 根组件升级时子部件可能还没升级（`innerHTML` 插入时按树序升级，父先于子），
 // 所以根组件一律直接读属性，不依赖部件原型上的 getter。

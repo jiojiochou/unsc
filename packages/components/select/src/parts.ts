@@ -127,7 +127,7 @@ export const SelectTrigger = defineComponent({
         mergeProps(
           {
             'id': id,
-            ...stateAttrs('data-unos-select-trigger', api.open.value),
+            ...stateAttrs('data-unsc-select-trigger', api.open.value),
             'data-disabled': api.disabled.value ? '' : undefined,
             'data-placeholder': api.selected.value.length === 0 ? '' : undefined,
 
@@ -203,7 +203,7 @@ export const SelectValue = defineComponent({
       props.as,
       mergeProps(
         {
-          ...stateAttrs('data-unos-select-value', api.open.value),
+          ...stateAttrs('data-unsc-select-value', api.open.value),
           'data-placeholder': isEmpty.value ? '' : undefined,
         },
         attrs,
@@ -262,7 +262,7 @@ export const SelectOptions = defineComponent({
           {
             'id': id,
             'ref': el,
-            ...stateAttrs('data-unos-select-options', api.open.value),
+            ...stateAttrs('data-unsc-select-options', api.open.value),
 
             // 仅在 `unmount` 为 false 时可见。收起的浮层不可交互，也不进无障碍树。
             'hidden': api.open.value ? undefined : true,
@@ -398,7 +398,7 @@ export const SelectOption = defineComponent({
             'ref': el,
 
             // 样式钩子：高亮与选中是两件独立的事，分别用不同的属性表达。
-            'data-unos-select-option': '',
+            'data-unsc-select-option': '',
             'data-state': isSelected.value ? 'selected' : 'unselected',
             'data-active': isActive.value ? '' : undefined,
             'data-disabled': props.disabled ? '' : undefined,
@@ -443,7 +443,7 @@ export const SelectLabel = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps({ id, ...stateAttrs('data-unos-select-label', api.open.value) }, attrs),
+      mergeProps({ id, ...stateAttrs('data-unsc-select-label', api.open.value) }, attrs),
       slots.default?.({ open: api.open.value }),
     )
   },
@@ -480,7 +480,7 @@ export const SelectGroup = defineComponent({
       props.as,
       mergeProps(
         {
-          ...stateAttrs('data-unos-select-group', api.open.value),
+          ...stateAttrs('data-unsc-select-group', api.open.value),
           'role': 'group',
           'aria-labelledby': labelId.value,
         },
@@ -513,7 +513,7 @@ export const SelectGroupLabel = defineComponent({
 
     return () => h(
       props.as,
-      mergeProps({ id, 'data-unos-select-group-label': '' }, attrs),
+      mergeProps({ id, 'data-unsc-select-group-label': '' }, attrs),
       slots.default?.(),
     )
   },

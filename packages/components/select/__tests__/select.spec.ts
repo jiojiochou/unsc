@@ -630,7 +630,7 @@ describe('select：SelectValue', () => {
     mountSelect({ placeholder: '请选择城市' })
     await flushPromises()
 
-    const value = document.querySelector('[data-unos-select-value]')
+    const value = document.querySelector('[data-unsc-select-value]')
     expect(value?.textContent).toBe('请选择城市')
     expect(value?.hasAttribute('data-placeholder')).toBe(true)
   })
@@ -640,7 +640,7 @@ describe('select：SelectValue', () => {
     await open()
     await click(optionByText('上海'))
 
-    const value = document.querySelector('[data-unos-select-value]')
+    const value = document.querySelector('[data-unsc-select-value]')
     expect(value?.textContent).toBe('上海')
     expect(value?.hasAttribute('data-placeholder')).toBe(false)
   })
@@ -652,7 +652,7 @@ describe('select：SelectValue', () => {
 
     // 选项此时已经不在 DOM 中了
     expect(options()).toHaveLength(0)
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('广州')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('广州')
   })
 
   it('多选时用分隔符连接各项文字', async () => {
@@ -667,7 +667,7 @@ describe('select：SelectValue', () => {
     await click(optionByText('北京'))
     await click(optionByText('广州'))
 
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('北京 / 广州')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('北京 / 广州')
   })
 
   it('label prop 覆盖自动提取的文字', async () => {
@@ -680,7 +680,7 @@ describe('select：SelectValue', () => {
     await open()
     await click(optionByText('北京 🏙'))
 
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('北京市')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('北京市')
   })
 
   it('插槽参数带上选中的值与文字', async () => {
@@ -696,7 +696,7 @@ describe('select：SelectValue', () => {
     await open()
     await press(trigger(), 'Escape')
 
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('sh:上海')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('sh:上海')
   })
 })
 
@@ -736,7 +736,7 @@ describe('select：无障碍', () => {
     ])
     await flushPromises()
 
-    const label = document.querySelector('[data-unos-select-label]')
+    const label = document.querySelector('[data-unsc-select-label]')
     expect(trigger().getAttribute('aria-labelledby')).toBe(label?.id)
   })
 
@@ -753,7 +753,7 @@ describe('select：无障碍', () => {
     await open()
 
     const group = document.querySelector('[role="group"]')
-    const label = document.querySelector('[data-unos-select-group-label]')
+    const label = document.querySelector('[data-unsc-select-group-label]')
     expect(group?.getAttribute('aria-labelledby')).toBe(label?.id)
   })
 
@@ -807,7 +807,7 @@ describe('select：渲染', () => {
     mountSelect({ defaultValue: 'bj' })
     await open()
 
-    expect(document.querySelector<HTMLElement>('[data-unos-select]')?.dataset.state).toBe('open')
+    expect(document.querySelector<HTMLElement>('[data-unsc-select]')?.dataset.state).toBe('open')
     expect(trigger().dataset.state).toBe('open')
     expect(optionByText('北京').dataset.state).toBe('selected')
     expect(optionByText('上海').dataset.state).toBe('unselected')
@@ -847,9 +847,9 @@ describe('select：渲染', () => {
     ])
     await flushPromises()
 
-    expect(document.querySelector('[data-unos-select]')?.tagName).toBe('SECTION')
+    expect(document.querySelector('[data-unsc-select]')?.tagName).toBe('SECTION')
     expect(trigger().tagName).toBe('DIV')
-    expect(document.querySelector('[data-unos-select-value]')?.tagName).toBe('STRONG')
+    expect(document.querySelector('[data-unsc-select-value]')?.tagName).toBe('STRONG')
 
     await open()
     expect(list()?.tagName).toBe('UL')
@@ -935,11 +935,11 @@ describe('select：动态选项', () => {
     mount(Host, { attachTo: document.body })
     await open()
 
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('北京')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('北京')
 
     label.value = '北京市'
     await flushPromises()
 
-    expect(document.querySelector('[data-unos-select-value]')?.textContent).toBe('北京市')
+    expect(document.querySelector('[data-unsc-select-value]')?.textContent).toBe('北京市')
   })
 })

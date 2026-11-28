@@ -1,6 +1,6 @@
-import { ensureId, isRendered, ownParts, readBool, setAttr, UnosPart } from './shared'
+import { ensureId, isRendered, ownParts, readBool, setAttr, UnscPart } from './shared'
 
-const ROOT = 'unos-modal'
+const ROOT = 'unsc-modal'
 
 export interface ModalOpenChangeDetail {
   open: boolean
@@ -49,20 +49,20 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
 // 弹窗栈：嵌套时只有最上层响应 Escape / 焦点拉回
 // ---------------------------------------------------------------------------
 
-const modalStack: UnosModal[] = []
+const modalStack: UnscModal[] = []
 
-function pushModal(modal: UnosModal) {
+function pushModal(modal: UnscModal) {
   popModal(modal)
   modalStack.push(modal)
 }
 
-function popModal(modal: UnosModal) {
+function popModal(modal: UnscModal) {
   const index = modalStack.indexOf(modal)
   if (index !== -1)
     modalStack.splice(index, 1)
 }
 
-function isTopModal(modal: UnosModal) {
+function isTopModal(modal: UnscModal) {
   return modalStack[modalStack.length - 1] === modal
 }
 
@@ -137,11 +137,11 @@ function restoreBackground() {
 }
 
 // ---------------------------------------------------------------------------
-// <unos-modal>
+// <unsc-modal>
 // ---------------------------------------------------------------------------
 
 /**
- * `<unos-modal>`：无样式对话框（Web Component 版）。
+ * `<unsc-modal>`：无样式对话框（Web Component 版）。
  *
  * 行为与 Vue 版 `<Modal />` 一致：焦点陷阱、Escape、点击遮罩关闭、滚动锁、
  * 背景 `aria-hidden`、关闭后还原焦点、嵌套弹窗栈。
@@ -152,20 +152,20 @@ function restoreBackground() {
  * ```html
  * <button onclick="document.querySelector('#pay').open = true">支付</button>
  *
- * <unos-modal id="pay">
- *   <unos-modal-overlay></unos-modal-overlay>
- *   <unos-modal-panel>
- *     <unos-modal-title>付款成功</unos-modal-title>
- *     <unos-modal-description>我们已经把订单详情发到你的邮箱。</unos-modal-description>
- *     <unos-modal-close>知道了</unos-modal-close>
- *   </unos-modal-panel>
- * </unos-modal>
+ * <unsc-modal id="pay">
+ *   <unsc-modal-overlay></unsc-modal-overlay>
+ *   <unsc-modal-panel>
+ *     <unsc-modal-title>付款成功</unsc-modal-title>
+ *     <unsc-modal-description>我们已经把订单详情发到你的邮箱。</unsc-modal-description>
+ *     <unsc-modal-close>知道了</unsc-modal-close>
+ *   </unsc-modal-panel>
+ * </unsc-modal>
  * ```
  *
  * @fires openchange - 打开状态即将改变时触发，`detail: { open }`。可 `preventDefault()` 阻止
  * @fires closed - 每次真实的「打开 → 关闭」之后触发一次
  */
-export class UnosModal extends HTMLElement {
+export class UnscModal extends HTMLElement {
   static observedAttributes = ['open', 'animated']
 
   #active = false
@@ -255,28 +255,28 @@ export class UnosModal extends HTMLElement {
     const open = this.open
     const state = open ? 'open' : 'closed'
 
-    const titles = ownParts<HTMLElement>(this, 'unos-modal-title', ROOT)
-    const descriptions = ownParts<HTMLElement>(this, 'unos-modal-description', ROOT)
+    const titles = ownParts<HTMLElement>(this, 'unsc-modal-title', ROOT)
+    const descriptions = ownParts<HTMLElement>(this, 'unsc-modal-description', ROOT)
 
     setAttr(this, 'role', 'dialog')
     setAttr(this, 'aria-modal', 'true')
     if (!this.hasAttribute('tabindex'))
       this.setAttribute('tabindex', '-1')
-    setAttr(this, 'aria-labelledby', titles.map(el => ensureId(el, 'unos-modal-title')).join(' ') || null)
-    setAttr(this, 'aria-describedby', descriptions.map(el => ensureId(el, 'unos-modal-description')).join(' ') || null)
+    setAttr(this, 'aria-labelledby', titles.map(el => ensureId(el, 'unsc-modal-title')).join(' ') || null)
+    setAttr(this, 'aria-describedby', descriptions.map(el => ensureId(el, 'unsc-modal-description')).join(' ') || null)
     setAttr(this, 'data-state', state)
     setAttr(this, 'hidden', !open && !this.animated && '')
     setAttr(this, 'inert', !open && this.animated && '')
 
     const parts = ownParts<HTMLElement>(
       this,
-      'unos-modal-overlay, unos-modal-panel, unos-modal-title, unos-modal-description, unos-modal-content, unos-modal-close',
+      'unsc-modal-overlay, unsc-modal-panel, unsc-modal-title, unsc-modal-description, unsc-modal-content, unsc-modal-close',
       ROOT,
     )
     for (const part of parts)
       setAttr(part, 'data-state', state)
 
-    for (const button of ownParts<HTMLElement>(this, 'unos-modal-close', ROOT)) {
+    for (const button of ownParts<HTMLElement>(this, 'unsc-modal-close', ROOT)) {
       setAttr(button, 'role', 'button')
       if (!button.hasAttribute('tabindex'))
         button.setAttribute('tabindex', '0')
@@ -345,7 +345,7 @@ export class UnosModal extends HTMLElement {
   }
 
   #isCloseTrigger(target: EventTarget | null) {
-    return this.#isOwn(target, 'unos-modal-close') ?? this.#isOwn(target, '[data-modal-close]')
+    return this.#isOwn(target, 'unsc-modal-close') ?? this.#isOwn(target, '[data-modal-close]')
   }
 
   #onClick = (event: MouseEvent) => {
@@ -357,7 +357,7 @@ export class UnosModal extends HTMLElement {
     }
     // 只认遮罩自身：点在遮罩里的子元素上不算。
     const target = event.target as Element | null
-    if (this.closeOnOverlayClick && target?.localName === 'unos-modal-overlay' && this.#isOwn(target, 'unos-modal-overlay'))
+    if (this.closeOnOverlayClick && target?.localName === 'unsc-modal-overlay' && this.#isOwn(target, 'unsc-modal-overlay'))
       this.setOpen(false)
   }
 
@@ -365,7 +365,7 @@ export class UnosModal extends HTMLElement {
     if (!this.open)
       return
 
-    if ((event.key === 'Enter' || event.key === ' ') && this.#isOwn(event.target, 'unos-modal-close') === event.target) {
+    if ((event.key === 'Enter' || event.key === ' ') && this.#isOwn(event.target, 'unsc-modal-close') === event.target) {
       event.preventDefault()
       this.setOpen(false)
       return
@@ -410,23 +410,23 @@ export class UnosModal extends HTMLElement {
   }
 }
 
-/** `<unos-modal-overlay>`：遮罩层。点击遮罩自身（不含子元素）关闭。 */
-export class UnosModalOverlay extends UnosPart {}
+/** `<unsc-modal-overlay>`：遮罩层。点击遮罩自身（不含子元素）关闭。 */
+export class UnscModalOverlay extends UnscPart {}
 
-/** `<unos-modal-panel>`：可见的弹窗主体。 */
-export class UnosModalPanel extends UnosPart {}
+/** `<unsc-modal-panel>`：可见的弹窗主体。 */
+export class UnscModalPanel extends UnscPart {}
 
-/** `<unos-modal-title>`：标题，自动接到根节点的 `aria-labelledby`。 */
-export class UnosModalTitle extends UnosPart {}
+/** `<unsc-modal-title>`：标题，自动接到根节点的 `aria-labelledby`。 */
+export class UnscModalTitle extends UnscPart {}
 
-/** `<unos-modal-description>`：描述，自动接到根节点的 `aria-describedby`。 */
-export class UnosModalDescription extends UnosPart {}
+/** `<unsc-modal-description>`：描述，自动接到根节点的 `aria-describedby`。 */
+export class UnscModalDescription extends UnscPart {}
 
-/** `<unos-modal-content>`：内容容器。 */
-export class UnosModalContent extends UnosPart {}
+/** `<unsc-modal-content>`：内容容器。 */
+export class UnscModalContent extends UnscPart {}
 
 /**
- * `<unos-modal-close>`：关闭按钮，`role="button"`，支持 Enter / Space。
+ * `<unsc-modal-close>`：关闭按钮，`role="button"`，支持 Enter / Space。
  * 想用原生 `<button>` 的话，在弹窗内任意元素上写 `data-modal-close` 属性即可。
  */
-export class UnosModalClose extends UnosPart {}
+export class UnscModalClose extends UnscPart {}

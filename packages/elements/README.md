@@ -1,6 +1,6 @@
-# @unos/elements
+# @unsc/elements
 
-`@unos/components` 中 Modal / Select / Tabs 的 **Web Component 版本**。零依赖、不依赖任何框架，原生 HTML、Vue、React、Svelte 里都能直接用。
+`@unsc/components` 中 Modal / Select / Tabs 的 **Web Component 版本**。零依赖、不依赖任何框架，原生 HTML、Vue、React、Svelte 里都能直接用。
 
 和 Vue 版一样是无样式（headless）的：组件只负责行为和语义 —— 键盘交互、焦点管理、ARIA 连接 —— 不带任何 CSS。所有部件都渲染在 **light DOM** 里（不用 Shadow DOM），你的全局样式、原子化 CSS 都能直接选中它们。
 
@@ -8,12 +8,12 @@
 
 ```ts
 // 方式二：手动注册（可传入自定义的 CustomElementRegistry）
-import { defineUnosElements } from '@unos/elements'
+import { defineUnscElements } from '@unsc/elements'
 
-// 方式一：副作用入口，注册全部 <unos-*> 元素
-import '@unos/elements/define'
+// 方式一：副作用入口，注册全部 <unsc-*> 元素
+import '@unsc/elements/define'
 
-defineUnosElements()
+defineUnscElements()
 ```
 
 重复调用是安全的，已注册的标签会跳过。
@@ -36,27 +36,27 @@ defineUnosElements()
 ## Tabs
 
 ```html
-<unos-tabs value="account">
-  <unos-tab-list aria-label="设置">
-    <unos-tab value="account">账户</unos-tab>
-    <unos-tab value="password">密码</unos-tab>
-  </unos-tab-list>
-  <unos-tab-panels>
-    <unos-tab-panel value="account">账户设置……</unos-tab-panel>
-    <unos-tab-panel value="password">修改密码……</unos-tab-panel>
-  </unos-tab-panels>
-</unos-tabs>
+<unsc-tabs value="account">
+  <unsc-tab-list aria-label="设置">
+    <unsc-tab value="account">账户</unsc-tab>
+    <unsc-tab value="password">密码</unsc-tab>
+  </unsc-tab-list>
+  <unsc-tab-panels>
+    <unsc-tab-panel value="account">账户设置……</unsc-tab-panel>
+    <unsc-tab-panel value="password">修改密码……</unsc-tab-panel>
+  </unsc-tab-panels>
+</unsc-tabs>
 ```
 
 | 元素 | 说明 |
 | --- | --- |
-| `<unos-tabs>` | 根容器 |
-| `<unos-tab-list>` | `role="tablist"` |
-| `<unos-tab>` | `role="tab"`。属性：`value`（必填）、`disabled` |
-| `<unos-tab-panels>` | 纯布局容器，可省略 |
-| `<unos-tab-panel>` | `role="tabpanel"`。属性：`value`（必填） |
+| `<unsc-tabs>` | 根容器 |
+| `<unsc-tab-list>` | `role="tablist"` |
+| `<unsc-tab>` | `role="tab"`。属性：`value`（必填）、`disabled` |
+| `<unsc-tab-panels>` | 纯布局容器，可省略 |
+| `<unsc-tab-panel>` | `role="tabpanel"`。属性：`value`（必填） |
 
-`<unos-tabs>` 属性：
+`<unsc-tabs>` 属性：
 
 | 属性 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -72,30 +72,30 @@ defineUnosElements()
 ## Select
 
 ```html
-<unos-select value="bj" placeholder="选择城市" name="city">
-  <unos-select-label>城市</unos-select-label>
-  <unos-select-trigger>
-    <unos-select-value></unos-select-value>
-  </unos-select-trigger>
-  <unos-select-options>
-    <unos-select-option value="bj">北京</unos-select-option>
-    <unos-select-option value="sh">上海</unos-select-option>
-  </unos-select-options>
-</unos-select>
+<unsc-select value="bj" placeholder="选择城市" name="city">
+  <unsc-select-label>城市</unsc-select-label>
+  <unsc-select-trigger>
+    <unsc-select-value></unsc-select-value>
+  </unsc-select-trigger>
+  <unsc-select-options>
+    <unsc-select-option value="bj">北京</unsc-select-option>
+    <unsc-select-option value="sh">上海</unsc-select-option>
+  </unsc-select-options>
+</unsc-select>
 ```
 
 | 元素 | 说明 |
 | --- | --- |
-| `<unos-select>` | 根容器 |
-| `<unos-select-trigger>` | `role="combobox"`，焦点始终在它上面 |
-| `<unos-select-value>` | 回显选中项。属性：`placeholder`、`separator`（多选分隔符，默认 `", "`） |
-| `<unos-select-options>` | `role="listbox"`，收起时带 `hidden` |
-| `<unos-select-option>` | `role="option"`。属性：`value`（必填）、`disabled`、`label` |
-| `<unos-select-label>` | 可见标签，接到 `aria-labelledby`，点击聚焦触发器 |
-| `<unos-select-group>` | `role="group"` |
-| `<unos-select-group-label>` | 分组标题 |
+| `<unsc-select>` | 根容器 |
+| `<unsc-select-trigger>` | `role="combobox"`，焦点始终在它上面 |
+| `<unsc-select-value>` | 回显选中项。属性：`placeholder`、`separator`（多选分隔符，默认 `", "`） |
+| `<unsc-select-options>` | `role="listbox"`，收起时带 `hidden` |
+| `<unsc-select-option>` | `role="option"`。属性：`value`（必填）、`disabled`、`label` |
+| `<unsc-select-label>` | 可见标签，接到 `aria-labelledby`，点击聚焦触发器 |
+| `<unsc-select-group>` | `role="group"` |
+| `<unsc-select-group-label>` | 分组标题 |
 
-`<unos-select>` 属性：
+`<unsc-select>` 属性：
 
 | 属性 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -132,26 +132,26 @@ select.formatValue = (labels, values) => `已选 ${labels.length} 项`
 ```html
 <button onclick="document.querySelector('#pay').show()">支付</button>
 
-<unos-modal id="pay">
-  <unos-modal-overlay></unos-modal-overlay>
-  <unos-modal-panel>
-    <unos-modal-title>付款成功</unos-modal-title>
-    <unos-modal-description>我们已经把订单详情发到你的邮箱。</unos-modal-description>
-    <unos-modal-content>……</unos-modal-content>
-    <unos-modal-close>知道了</unos-modal-close>
-  </unos-modal-panel>
-</unos-modal>
+<unsc-modal id="pay">
+  <unsc-modal-overlay></unsc-modal-overlay>
+  <unsc-modal-panel>
+    <unsc-modal-title>付款成功</unsc-modal-title>
+    <unsc-modal-description>我们已经把订单详情发到你的邮箱。</unsc-modal-description>
+    <unsc-modal-content>……</unsc-modal-content>
+    <unsc-modal-close>知道了</unsc-modal-close>
+  </unsc-modal-panel>
+</unsc-modal>
 ```
 
 | 元素 | 说明 |
 | --- | --- |
-| `<unos-modal>` | 根节点，`role="dialog"` + `aria-modal="true"` |
-| `<unos-modal-overlay>` | 遮罩，点击遮罩自身（不含子元素）关闭 |
-| `<unos-modal-panel>` | 弹窗主体 |
-| `<unos-modal-title>` | 自动接到 `aria-labelledby` |
-| `<unos-modal-description>` | 自动接到 `aria-describedby` |
-| `<unos-modal-content>` | 内容容器 |
-| `<unos-modal-close>` | `role="button"`，支持 Enter / Space |
+| `<unsc-modal>` | 根节点，`role="dialog"` + `aria-modal="true"` |
+| `<unsc-modal-overlay>` | 遮罩，点击遮罩自身（不含子元素）关闭 |
+| `<unsc-modal-panel>` | 弹窗主体 |
+| `<unsc-modal-title>` | 自动接到 `aria-labelledby` |
+| `<unsc-modal-description>` | 自动接到 `aria-describedby` |
+| `<unsc-modal-content>` | 内容容器 |
+| `<unsc-modal-close>` | `role="button"`，支持 Enter / Space |
 
 想用原生 `<button>` 当关闭按钮，在弹窗内任意元素上写 `data-modal-close` 即可：
 
@@ -159,7 +159,7 @@ select.formatValue = (labels, values) => `已选 ${labels.length} 项`
 <button data-modal-close aria-label="关闭"><svg>…</svg></button>
 ```
 
-`<unos-modal>` 属性：
+`<unsc-modal>` 属性：
 
 | 属性 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -178,25 +178,25 @@ select.formatValue = (labels, values) => `已选 ${labels.length} 项`
 
 方法：`show()`、`close()`、`setOpen(open)`。
 
-焦点陷阱、关闭后还原焦点、嵌套弹窗栈（Escape 只关最上层）、引用计数的滚动锁都和 Vue 版一致。放在弹窗里的 `<unos-select>` 展开时，Escape 先收起浮层，再按一次才关弹窗。
+焦点陷阱、关闭后还原焦点、嵌套弹窗栈（Escape 只关最上层）、引用计数的滚动锁都和 Vue 版一致。放在弹窗里的 `<unsc-select>` 展开时，Escape 先收起浮层，再按一次才关弹窗。
 
 过渡动画示例：
 
 ```css
-unos-modal[animated] {
+unsc-modal[animated] {
   visibility: hidden;
   transition: visibility 0s linear 200ms;
 }
-unos-modal[animated][data-state='open'] {
+unsc-modal[animated][data-state='open'] {
   visibility: visible;
   transition-delay: 0s;
 }
-unos-modal-panel {
+unsc-modal-panel {
   opacity: 0;
   transform: translateY(8px) scale(0.96);
   transition: opacity 200ms, transform 200ms;
 }
-unos-modal-panel[data-state='open'] {
+unsc-modal-panel[data-state='open'] {
   opacity: 1;
   transform: none;
 }
@@ -206,26 +206,26 @@ unos-modal-panel[data-state='open'] {
 
 ## 在框架里使用
 
-**Vue**：告诉编译器 `unos-` 开头的是自定义元素：
+**Vue**：告诉编译器 `unsc-` 开头的是自定义元素：
 
 ```ts
 // vite.config.ts
 vue({
-  template: { compilerOptions: { isCustomElement: tag => tag.startsWith('unos-') } },
+  template: { compilerOptions: { isCustomElement: tag => tag.startsWith('unsc-') } },
 })
 ```
 
 ```vue
-<unos-select :value="city" @change="city = $event.detail.value">
+<unsc-select :value="city" @change="city = $event.detail.value">
 …
-</unos-select>
+</unsc-select>
 ```
 
 **React 19+** 原生支持自定义元素的属性和事件；更早的版本需要用 `ref` 设置 `.value` 并 `addEventListener('change', …)`。
 
 ## 和 Vue 版的差异
 
-- 没有 Teleport（`appendTo`）。需要的话自己把 `<unos-modal>` 放在 `<body>` 下。Select 的浮层必须留在 `<unos-select>` 内部，移到外面后组件就找不到它了。
+- 没有 Teleport（`appendTo`）。需要的话自己把 `<unsc-modal>` 放在 `<body>` 下。Select 的浮层必须留在 `<unsc-select>` 内部，移到外面后组件就找不到它了。
 - 没有 `unmount`：收起 / 未选中的部分始终留在 DOM 中并标记 `hidden`。
 - Select 新增原生表单支持（`name`、表单 reset）。
 - `openchange` 事件可取消，Vue 版没有对应能力。
