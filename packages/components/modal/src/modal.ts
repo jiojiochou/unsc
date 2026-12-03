@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, mergeProps, nextTick, onUnmounted, provide, ref, Teleport, useId, watch } from 'vue'
+import { computed, defineComponent, h, mergeProps, nextTick, onMounted, onUnmounted, provide, ref, Teleport, useId, watch } from 'vue'
 import { MODAL_CONTEXT } from './context'
 import {
   getFocusableElements,
@@ -280,9 +280,16 @@ export const Modal = defineComponent({
         deactivate()
         emit('closed')
       },
-      // 使用 `immediate`，确保初始状态为打开的弹窗也能完成设置。
-      { immediate: true },
     )
+
+    // 初始状态为打开的弹窗在挂载后完成设置。不用 `watch` 的 `immediate`：
+    // 它会在 setup 阶段执行，而服务端渲染时没有 `document`；`onMounted` 只在浏览器里运行。
+    onMounted(() => {
+      if (props.open) {
+        openedAtLeastOnce = true
+        activate()
+      }
+    })
 
     // -- 清理 -------------------------------------------------------
 

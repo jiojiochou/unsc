@@ -1,5 +1,5 @@
 import type { SelectModelValue, SelectMoveTarget, SelectOptionRecord, SelectOptionValue } from './context'
-import { computed, defineComponent, h, mergeProps, nextTick, onUnmounted, provide, ref, shallowRef, watch } from 'vue'
+import { computed, defineComponent, h, mergeProps, nextTick, onMounted, onUnmounted, provide, ref, shallowRef, watch } from 'vue'
 import { SELECT_CONTEXT } from './context'
 import { createTypeahead, navigableOptions, nextIndex, sortByDocumentOrder } from './utils'
 
@@ -349,7 +349,7 @@ export const Select = defineComponent({
       setOpen(false)
     }
 
-    watch(open, (value) => {
+    function syncDocumentListeners(value: boolean) {
       if (value) {
         window.addEventListener('keydown', handleDocumentKeydown, true)
         // 用 pointerdown 而不是 click：拖拽起点在浮层内、终点在外面时，
@@ -360,7 +360,15 @@ export const Select = defineComponent({
         window.removeEventListener('keydown', handleDocumentKeydown, true)
         document.removeEventListener('pointerdown', handleDocumentPointerdown, true)
       }
-    }, { immediate: true })
+    }
+
+    // 不用 `immediate`：它会在 setup 阶段执行，而服务端渲染时没有 `window`。
+    // 初始即展开的情况交给 `onMounted`，它只在浏览器里运行。
+    watch(open, syncDocumentListeners)
+    onMounted(() => {
+      if (open.value)
+        syncDocumentListeners(true)
+    })
 
     onUnmounted(() => {
       // 防止浮层在展开状态下被销毁后，监听器仍留在页面上。

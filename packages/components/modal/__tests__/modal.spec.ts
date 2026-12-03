@@ -409,6 +409,16 @@ describe('modal — scroll lock', () => {
     expect(document.body.style.overflow).toBe('')
   })
 
+  it('sets up a modal that is open on first mount', async () => {
+    const { wrapper } = mountModal({ open: true })
+    await flushPromises()
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.activeElement).toBe(query('.first'))
+
+    wrapper.unmount()
+    expect(document.body.style.overflow).toBe('')
+  })
+
   it('unlocks if the modal is torn down while still open', async () => {
     const { wrapper, open } = mountModal()
     await setOpen(open, true)

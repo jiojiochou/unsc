@@ -1,11 +1,10 @@
 {
   "compilerOptions": {
     "target": "ESNext", // 指定ECMAScript目标版本
-    "lib": ["ESNext", "DOM"], // 列出要使用的库
+    "lib": ["ESNext", "DOM", "DOM.Iterable"], // 列出要使用的库
     "baseUrl": ".", // 指定项目根目录
     "module": "ESNext", // 指定代码模块生成规范
-    "moduleResolution": "node", // 指定模块解析策略
-    "ignoreDeprecations": "6.0",
+    "moduleResolution": "bundler", // 指定模块解析策略
     "paths": {
       "@unsc/*": ["packages/*"]
     },
