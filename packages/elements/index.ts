@@ -1,4 +1,12 @@
 import {
+  UnscBreadcrumb,
+  UnscBreadcrumbEllipsis,
+  UnscBreadcrumbItem,
+  UnscBreadcrumbList,
+  UnscBreadcrumbPage,
+  UnscBreadcrumbSeparator,
+} from './src/breadcrumb'
+import {
   UnscModal,
   UnscModalClose,
   UnscModalContent,
@@ -19,12 +27,20 @@ import {
 } from './src/select'
 import { UnscTab, UnscTabList, UnscTabPanel, UnscTabPanels, UnscTabs } from './src/tabs'
 
+export * from './src/breadcrumb'
 export * from './src/modal'
 export * from './src/select'
 export * from './src/tabs'
 
 /** 标签名 → 元素类。 */
 export const elements = {
+  'unsc-breadcrumb': UnscBreadcrumb,
+  'unsc-breadcrumb-list': UnscBreadcrumbList,
+  'unsc-breadcrumb-item': UnscBreadcrumbItem,
+  'unsc-breadcrumb-page': UnscBreadcrumbPage,
+  'unsc-breadcrumb-separator': UnscBreadcrumbSeparator,
+  'unsc-breadcrumb-ellipsis': UnscBreadcrumbEllipsis,
+
   'unsc-modal': UnscModal,
   'unsc-modal-overlay': UnscModalOverlay,
   'unsc-modal-panel': UnscModalPanel,
@@ -56,7 +72,7 @@ export const elements = {
  */
 export function defineUnscElements(registry: CustomElementRegistry = customElements) {
   const entries = Object.entries(elements)
-  const roots = new Set(['unsc-modal', 'unsc-select', 'unsc-tabs'])
+  const roots = new Set(['unsc-breadcrumb', 'unsc-modal', 'unsc-select', 'unsc-tabs'])
   for (const [tag, ctor] of [...entries.filter(([t]) => !roots.has(t)), ...entries.filter(([t]) => roots.has(t))]) {
     if (!registry.get(tag))
       registry.define(tag, ctor)
@@ -65,6 +81,12 @@ export function defineUnscElements(registry: CustomElementRegistry = customEleme
 
 declare global {
   interface HTMLElementTagNameMap {
+    'unsc-breadcrumb': UnscBreadcrumb
+    'unsc-breadcrumb-list': UnscBreadcrumbList
+    'unsc-breadcrumb-item': UnscBreadcrumbItem
+    'unsc-breadcrumb-page': UnscBreadcrumbPage
+    'unsc-breadcrumb-separator': UnscBreadcrumbSeparator
+    'unsc-breadcrumb-ellipsis': UnscBreadcrumbEllipsis
     'unsc-modal': UnscModal
     'unsc-modal-overlay': UnscModalOverlay
     'unsc-modal-panel': UnscModalPanel
