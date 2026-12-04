@@ -1,27 +1,11 @@
 {
-  // Disable the default formatter, use eslint instead
+  // 代码检查使用 oxlint（需安装 VS Code 扩展 oxc.oxc-vscode）
   "prettier.enable": false,
   "editor.formatOnSave": false,
 
-  // Auto fix
+  "oxc.enable": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
+    "source.fixAll.oxc": "explicit",
     "source.organizeImports": "never"
-  },
-
-  // Enable eslint for all supported languages
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "vue",
-    "html",
-    "markdown",
-    "json",
-    "json5",
-    "jsonc",
-    "toml",
-    "xml"
-  ]
+  }
 }

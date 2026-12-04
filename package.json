@@ -6,36 +6,32 @@
   "description": "no style component",
   "author": "codercsx",
   "scripts": {
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "typecheck": "vue-tsc --noEmit --skipLibCheck",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit --skipLibCheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "dev:play": "pnpm --filter @unsc/playground run dev --open",
     "build": "pnpm run -C internal/build start"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^4.19.0",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@vue/test-utils": "^2.4.11",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
+    "@vue/test-utils": "^2.6.0",
     "jsdom": "^25.0.1",
     "lint-staged": "^15.5.2",
-    "simple-git-hooks": "^2.13.1",
-    "typescript": "^5.9.3",
+    "oxlint": "^1.96.0",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^7.0.2",
     "vitest": "^2.1.9",
-    "vue": "^3.5.41",
-    "vue-tsc": "^2.2.12"
+    "vue": "^3.5.47"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged",
     "commit-msg": "pnpm commitlint --edit ${1}"
   },
   "lint-staged": {
-    "*": "eslint --fix"
+    "*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,vue}": "oxlint --fix"
   },
   "commitlint": {
     "extends": [

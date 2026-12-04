@@ -1,5 +1,6 @@
 // export * from './authority'
 export * from './breadcrumb'
+export * from './checkbox'
 export * from './modal'
 export * from './select'
 export * from './tabs'
