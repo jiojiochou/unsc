@@ -6,6 +6,7 @@ import {
   UnscBreadcrumbPage,
   UnscBreadcrumbSeparator,
 } from './src/breadcrumb'
+import { UnscCheckbox, UnscCheckboxGroup, UnscCheckboxIndicator } from './src/checkbox'
 import {
   UnscModal,
   UnscModalClose,
@@ -28,6 +29,7 @@ import {
 import { UnscTab, UnscTabList, UnscTabPanel, UnscTabPanels, UnscTabs } from './src/tabs'
 
 export * from './src/breadcrumb'
+export * from './src/checkbox'
 export * from './src/modal'
 export * from './src/select'
 export * from './src/tabs'
@@ -40,6 +42,10 @@ export const elements = {
   'unsc-breadcrumb-page': UnscBreadcrumbPage,
   'unsc-breadcrumb-separator': UnscBreadcrumbSeparator,
   'unsc-breadcrumb-ellipsis': UnscBreadcrumbEllipsis,
+
+  'unsc-checkbox-group': UnscCheckboxGroup,
+  'unsc-checkbox': UnscCheckbox,
+  'unsc-checkbox-indicator': UnscCheckboxIndicator,
 
   'unsc-modal': UnscModal,
   'unsc-modal-overlay': UnscModalOverlay,
@@ -72,7 +78,7 @@ export const elements = {
  */
 export function defineUnscElements(registry: CustomElementRegistry = customElements) {
   const entries = Object.entries(elements)
-  const roots = new Set(['unsc-breadcrumb', 'unsc-modal', 'unsc-select', 'unsc-tabs'])
+  const roots = new Set(['unsc-breadcrumb', 'unsc-checkbox-group', 'unsc-modal', 'unsc-select', 'unsc-tabs'])
   for (const [tag, ctor] of [...entries.filter(([t]) => !roots.has(t)), ...entries.filter(([t]) => roots.has(t))]) {
     if (!registry.get(tag))
       registry.define(tag, ctor)
@@ -87,6 +93,9 @@ declare global {
     'unsc-breadcrumb-page': UnscBreadcrumbPage
     'unsc-breadcrumb-separator': UnscBreadcrumbSeparator
     'unsc-breadcrumb-ellipsis': UnscBreadcrumbEllipsis
+    'unsc-checkbox-group': UnscCheckboxGroup
+    'unsc-checkbox': UnscCheckbox
+    'unsc-checkbox-indicator': UnscCheckboxIndicator
     'unsc-modal': UnscModal
     'unsc-modal-overlay': UnscModalOverlay
     'unsc-modal-panel': UnscModalPanel

@@ -8,6 +8,9 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIndicator,
   Modal,
   ModalPanel,
   ModalTitle,
@@ -79,5 +82,18 @@ describe('ssr', () => {
     ])))
 
     expect(html).toContain('首页')
+  })
+})
+
+describe('ssr: checkbox', () => {
+  it('renders <Checkbox /> and <CheckboxGroup />', async () => {
+    const html = await render(() => h(CheckboxGroup, { name: 'c', defaultValue: ['a'] }, () => [
+      h(Checkbox, { value: 'a' }, () => h(CheckboxIndicator, null, () => '✓')),
+      h(Checkbox, { value: 'b' }),
+    ]))
+
+    expect(html).toContain('role="checkbox"')
+    expect(html).toContain('aria-checked="true"')
+    expect(html).toContain('role="group"')
   })
 })

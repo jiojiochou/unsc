@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@unsc/components'
+import CheckboxDemo from './demos/checkbox-demo.vue'
 import ModalDemo from './demos/modal-demo.vue'
 import SelectDemo from './demos/select-demo.vue'
 import TabsDemo from './demos/tabs-demo.vue'
@@ -21,6 +22,9 @@ import TabsDemo from './demos/tabs-demo.vue'
       <Tab value="select" class="nav__tab">
         Select
       </Tab>
+      <Tab value="checkbox" class="nav__tab">
+        Checkbox
+      </Tab>
     </TabList>
 
     <TabPanels class="w-full flex justify-center px-4">
@@ -32,6 +36,9 @@ import TabsDemo from './demos/tabs-demo.vue'
       </TabPanel>
       <TabPanel value="select" class="w-full flex justify-center">
         <SelectDemo />
+      </TabPanel>
+      <TabPanel value="checkbox" class="w-full flex justify-center">
+        <CheckboxDemo />
       </TabPanel>
     </TabPanels>
   </Tabs>

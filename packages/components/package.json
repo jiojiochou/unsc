@@ -4,7 +4,7 @@
   "description": "all components are settled here",
   "main": "index.ts",
   "scripts": {
-    "typecheck": "vue-tsc --noEmit --skipLibCheck"
+    "typecheck": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
     "@unsc/hooks": "workspace:^",
