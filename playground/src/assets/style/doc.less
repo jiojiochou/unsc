@@ -1,0 +1,189 @@
+// 文档站的主题变量与 Markdown 正文样式。
+// 示例本身的样式写在各自的 demo 文件里，和文档站无关。
+
+:root {
+  --doc-bg: #fff;
+  --doc-fg: #111827;
+  --doc-muted: #6b7280;
+  --doc-border: #e5e7eb;
+  --doc-hover: #f3f4f6;
+  --doc-code-bg: #f9fafb;
+  --doc-inline-code: #f3f4f6;
+  --doc-demo-bg: #fcfcfd;
+  --doc-demo-dot: #e5e7eb;
+  --doc-accent: #2563eb;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --doc-bg: #0b0b0f;
+  --doc-fg: #ededf0;
+  --doc-muted: #9ca3af;
+  --doc-border: #27272a;
+  --doc-hover: #18181b;
+  --doc-code-bg: #111114;
+  --doc-inline-code: #1f1f23;
+  --doc-demo-bg: #0f0f13;
+  --doc-demo-dot: #26262b;
+  --doc-accent: #60a5fa;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--doc-bg);
+  color: var(--doc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+}
+
+// shiki 双主题：用 CSS 变量切换
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--doc-code-bg) !important;
+}
+
+:root[data-theme='dark'] .shiki,
+:root[data-theme='dark'] .shiki span {
+  color: var(--shiki-dark);
+}
+
+.shiki span {
+  background-color: transparent !important;
+}
+
+pre.shiki {
+  margin: 1rem 0;
+  border: 1px solid var(--doc-border);
+  border-radius: 0.625rem;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+// -- Markdown 正文 ---------------------------------------------------------
+
+.doc-content {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+
+  h1 {
+    margin-bottom: 0.75rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  // 标题下面第一段作为导语
+  h1 + p {
+    margin-top: 0;
+    font-size: 1.0625rem;
+    color: var(--doc-muted);
+  }
+
+  h2 {
+    margin-top: 3rem;
+    margin-bottom: 0.75rem;
+    border-top: 1px solid var(--doc-border);
+    padding-top: 1.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  h2,
+  h3 {
+    scroll-margin-top: 5rem;
+  }
+
+  .header-anchor {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:not(.header-anchor) {
+    color: var(--doc-accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  p,
+  ul,
+  ol {
+    margin: 0.75rem 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  ul > li {
+    list-style: disc;
+  }
+
+  li + li {
+    margin-top: 0.25rem;
+  }
+
+  :not(pre) > code {
+    border-radius: 0.25rem;
+    background: var(--doc-inline-code);
+    padding: 0.125rem 0.3125rem;
+    font-size: 0.8125em;
+  }
+
+  blockquote {
+    margin: 1rem 0;
+    border-left: 3px solid var(--doc-border);
+    padding: 0.125rem 0 0.125rem 1rem;
+    color: var(--doc-muted);
+  }
+
+  table {
+    display: block;
+    margin: 1rem 0;
+    border-collapse: collapse;
+    width: 100%;
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--doc-border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td:first-child code {
+    white-space: nowrap;
+  }
+
+  hr {
+    margin: 2.5rem 0;
+    border: none;
+    border-top: 1px solid var(--doc-border);
+  }
+}
