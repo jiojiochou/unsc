@@ -1,13 +1,11 @@
 {
   "compilerOptions": {
     "target": "ESNext", // 指定ECMAScript目标版本
-    "lib": ["ESNext", "DOM"], // 列出要使用的库
-    "baseUrl": ".", // 指定项目根目录
+    "lib": ["ESNext", "DOM", "DOM.Iterable"], // 列出要使用的库
     "module": "ESNext", // 指定代码模块生成规范
-    "moduleResolution": "node", // 指定模块解析策略
-    "ignoreDeprecations": "6.0",
+    "moduleResolution": "bundler", // 指定模块解析策略
     "paths": {
-      "@unsc/*": ["packages/*"]
+      "@unsc/*": ["./packages/*"] // 相对于 tsconfig 所在目录解析
     },
     "resolveJsonModule": true, // 允许导入JSON文件
     "strict": true, // 严格模式
@@ -15,5 +13,8 @@
     // "esModuleInterop": true,
     // "forceConsistentCasingInFileNames": true,
     // "skipLibCheck": true
-  }
+  },
+  // 只检查组件库源码；playground 含 .vue 文件，由它自己的 vue-tsc 检查
+  "include": ["packages"],
+  "exclude": ["node_modules", "**/dist"]
 }

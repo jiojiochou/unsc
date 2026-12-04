@@ -184,6 +184,15 @@ describe('select：展开与收起', () => {
     expect(isOpen()).toBe(false)
   })
 
+  it('初始即展开（受控 open 为 true）时 时 Escape 同样生效', async () => {
+    const { wrapper } = mountSelect({ 'open': true, 'onUpdate:open': () => {} })
+    await flushPromises()
+    expect(isOpen()).toBe(true)
+
+    await press(trigger(), 'Escape')
+    expect(wrapper.findComponent(Select).emitted('update:open')).toEqual([[false]])
+  })
+
   it('点击组件内部不收起', async () => {
     mountSelect()
     await open()
